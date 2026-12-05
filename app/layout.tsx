@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Tamil } from "next/font/google";
 import AuthGate from "@/components/ui/AuthGate";
 import BottomNav from "@/components/ui/BottomNav";
+import RouteLoader from "@/components/ui/RouteLoader";
 import Sidebar from "@/components/ui/Sidebar";
 import SiteHeader from "@/components/ui/SiteHeader";
 import "./globals.css";
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full lg:flex">
         {/* usePathname() needs a Suspense boundary in this Next version */}
         <Suspense fallback={null}>
+          <RouteLoader />
           {/* Caregiver screens need sign-in (or "Continue to the demo"); marketing, login and doctor view are public. */}
           <AuthGate>
             <Sidebar />
