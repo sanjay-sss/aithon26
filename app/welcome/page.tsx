@@ -8,8 +8,8 @@ import Steps from "./Steps";
 // Flow: this page -> Log in (or "Continue to the demo" on the login page) -> the app. Logged-out visitors to the app land here.
 
 const COPY = {
-  tryDemo: "Try the demo",
-  tryDemoHero: "Try the demo (synthetic data)",
+  tryDemo: "Open the app",
+  tryDemoHero: "Open the app",
   logIn: "Log in",
   headline: "Your family's medical records, ready before the emergency.",
   subline:
@@ -38,12 +38,11 @@ const COPY = {
   forText:
     "Built in Coimbatore for caregivers managing a loved one's care across many hospitals, clinics and labs – in Tamil or English.",
   finalNote: "Accounts and secure sign-in are coming next.",
-  footerDemo: "Demo with synthetic data. Not a real patient.",
   footerTeam: "AIthon26 · Team Tentellect",
 };
 
 export const metadata: Metadata = {
-  title: `${PRODUCT_NAME} – your family's medical records, ready before the emergency (demo)`,
+  title: `${PRODUCT_NAME} – your family's medical records, ready before the emergency`,
   description: COPY.subline,
 };
 
@@ -173,7 +172,6 @@ export default function WelcomePage() {
 
       <footer className="border-t border-[var(--c-line)]">
         <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-6 text-sm text-[var(--c-muted)] sm:flex-row sm:justify-between">
-          <p>{COPY.footerDemo}</p>
           <p>{COPY.footerTeam}</p>
         </div>
       </footer>

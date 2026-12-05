@@ -12,6 +12,7 @@ import { Cited, fmtDate } from "@/components/ui/Cited";
 import { FamilyEventList } from "@/components/ui/FamilyEventList";
 import { useLang } from "@/components/ui/lang";
 import { PATIENT } from "@/lib/patient";
+import MedicineInfoButton from "@/components/ui/MedicineInfo";
 import type { Summary, SummaryMedicine, VisitType } from "@/lib/types";
 
 const VISIT_TYPES: VisitType[] = ["new_specialist", "emergency", "follow_up"];
@@ -123,13 +124,17 @@ function SummaryBody({ s }: { s: Summary }) {
   const others = emergency ? s.medicines.filter((m) => !m.high_attention) : s.medicines;
 
   const med = (m: SummaryMedicine, i: number) => (
-    <Cited
-      key={i}
-      source={m}
-      label={`${m.generic}${m.dose ? ` ${m.dose}` : ""}${m.frequency ? ` · ${m.frequency}` : ""}`}
-      sub={m.name.trim().toLowerCase() !== m.generic.trim().toLowerCase() ? m.name : undefined}
-      showLabel={x.source}
-    />
+    <div key={i} className="flex items-start gap-1">
+      <div className="min-w-0 flex-1">
+        <Cited
+          source={m}
+          label={`${m.generic}${m.dose ? ` ${m.dose}` : ""}${m.frequency ? ` · ${m.frequency}` : ""}`}
+          sub={m.name.trim().toLowerCase() !== m.generic.trim().toLowerCase() ? m.name : undefined}
+          showLabel={x.source}
+        />
+      </div>
+      <MedicineInfoButton generic={m.generic} />
+    </div>
   );
 
   const gapItems = s.gaps.map((g, i) => (

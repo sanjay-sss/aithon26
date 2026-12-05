@@ -22,9 +22,6 @@ export default function SiteHeader() {
             R
           </span>
           <span className="truncate">{t.appName}</span>
-          <span className="shrink-0 rounded bg-notice px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-notice-ink">
-            {t.landing.synthetic}
-          </span>
         </Link>
         <div className="flex shrink-0 items-center gap-1">
           <LanguageSwitch compact />

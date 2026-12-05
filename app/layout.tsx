@@ -14,7 +14,7 @@ const notoTamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"]
 
 export const metadata: Metadata = {
   title: "Ramesh's Records – ready before, trusted during",
-  description: "Medical history across providers, cited to source. Demo with synthetic data.",
+  description: "Medical history across providers, cited to source.",
 };
 
 export const viewport: Viewport = {

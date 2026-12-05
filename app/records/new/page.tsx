@@ -100,7 +100,6 @@ export default function AddRecord() {
         <PickButton onClick={() => camRef.current?.click()} primary title={t.add.camera} sub={t.add.cameraSub} icon="M4 8h3l2-3h6l2 3h3v11H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" />
         <PickButton onClick={() => fileRef.current?.click()} title={t.add.gallery} sub={t.add.gallerySub} icon="M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M9 9h.01" />
       </div>
-      <p className="text-center text-sm text-muted">{t.add.demoHint}</p>
 
       {step.name === "readError" && (
         <Button variant="secondary" onClick={reset}>

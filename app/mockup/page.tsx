@@ -296,7 +296,6 @@ function AddRecord({ onRead, onConfirm, generic, setGeneric, note, setNote }: { 
         <button className="mk-drop" onClick={() => setStep("reading")}>
           <span>
             <b style={{ display: "block", fontSize: 17 }}>{a.takePhoto}</b>
-            <span className="small">{a.demoHint}</span>
           </span>
         </button>
       </div>

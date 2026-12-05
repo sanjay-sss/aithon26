@@ -135,7 +135,6 @@ export const en = {
     pickTitle: "Add a record",
     pickSub: "Photograph a prescription, lab report or bill. English or Tamil.",
     takePhoto: "Take or choose a photo",
-    demoHint: "Demo: Tamil clinic prescription, Peelamedu",
     reading: "Reading the document…",
     readingSub: "Nothing is saved until you check it.",
     reviewTitle: "Check what we read",
@@ -245,6 +244,18 @@ export const en = {
     notDocument: "Family's words, not from a document",
   },
 
+  medInfo: {
+    button: (name: string) => `About ${name}`,
+    title: "About this medicine",
+    what: "What it is",
+    how: "How to take it",
+    history: "In his records",
+    none: "Not in the records",
+    loading: "Loading…",
+    error: "Could not load this. Please try again.",
+    retry: "Try again",
+    close: "Close",
+  },
   dash: {
     overview: "Overview",
     recordsTile: "Records",
@@ -400,7 +411,6 @@ export const ta: Strings = {
     pickTitle: "ஆவணம் சேர்க்கவும்",
     pickSub: "மருந்துச் சீட்டு, ஆய்வக அறிக்கை அல்லது பில்லைப் படம் எடுங்கள். ஆங்கிலம் அல்லது தமிழ்.",
     takePhoto: "படம் எடுக்க அல்லது தேர்ந்தெடுக்க",
-    demoHint: "டெமோ: பீளமேடு கிளினிக் தமிழ் மருந்துச் சீட்டு",
     reading: "ஆவணத்தைப் படிக்கிறது…",
     readingSub: "நீங்கள் சரிபார்க்கும் வரை எதுவும் சேமிக்கப்படாது.",
     reviewTitle: "படித்ததைச் சரிபாருங்கள்",
@@ -509,6 +519,18 @@ export const ta: Strings = {
     notDocument: "குடும்பத்தின் வார்த்தைகள், ஆவணத்திலிருந்து அல்ல",
   },
 
+  medInfo: {
+    button: (name: string) => `${name} பற்றி`,
+    title: "இந்த மருந்து பற்றி",
+    what: "இது என்ன",
+    how: "எப்படி எடுத்துக்கொள்வது",
+    history: "அவரது ஆவணங்களில்",
+    none: "ஆவணங்களில் இல்லை",
+    loading: "ஏற்றுகிறது…",
+    error: "இதை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    retry: "மீண்டும் முயற்சி",
+    close: "மூடு",
+  },
   dash: {
     overview: "மேலோட்டம்",
     recordsTile: "ஆவணங்கள்",

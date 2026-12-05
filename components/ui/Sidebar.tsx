@@ -27,9 +27,6 @@ export default function Sidebar() {
       <Link href="/" className="px-2 text-lg font-semibold text-primary">
         {t.appName}
       </Link>
-      <span className="mx-2 mt-1 w-fit rounded bg-notice px-1.5 py-0.5 text-[10px] font-semibold tracking-wide text-notice-ink">
-        {t.landing.synthetic}
-      </span>
 
       <Link
         href="/visit?type=emergency"
@@ -62,7 +59,6 @@ export default function Sidebar() {
       <div className="mt-auto flex flex-col gap-3">
         <LanguageSwitch />
         <LogoutButton className="w-fit" />
-        <p className="text-xs leading-relaxed text-muted">{t.landing.demoNotice}</p>
       </div>
     </aside>
   );

@@ -45,7 +45,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
     setError(null);
     setInfo(null);
     if (!authClient) {
-      setError("Sign-in is not set up on this device. Use \"Continue to the demo\" below.");
+      setError("Sign-in is not set up on this device. Use \"Continue without signing in\" below.");
       return;
     }
     const form = new FormData(e.currentTarget);
@@ -86,7 +86,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       </div>
 
       <div className="rounded-xl bg-[var(--c-check-soft)] px-4 py-3 text-sm text-[var(--c-check)]">
-        Demo with synthetic data. Your account only signs you in. Do not enter real patient details.
+        Your account only signs you in. Do not enter real patient details.
       </div>
 
       <form onSubmit={submit} className="flex flex-col gap-4">
@@ -138,7 +138,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         }}
         className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--c-primary)] px-6 text-base font-semibold text-[var(--c-primary)] hover:bg-[var(--c-tint)]"
       >
-        Continue to the demo
+        Continue without signing in
       </button>
 
       <p className="text-sm text-[var(--c-muted)]">
@@ -148,7 +148,6 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         </Link>
       </p>
 
-      <p className="text-xs text-[var(--c-muted)]">Demo with synthetic data. Not a real patient.</p>
     </div>
   );
 }
