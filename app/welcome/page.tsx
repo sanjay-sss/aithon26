@@ -16,7 +16,6 @@ const COPY = {
     { href: "#privacy", label: "Privacy" },
   ],
   tryDemo: "Open the app",
-  pill: "Built in Coimbatore · Tamil or English",
   headline: "Your family's medical records, ready before the emergency.",
   subline:
     "Collect paper records from every hospital and clinic. Get a checked, one-page summary for any visit. Share it with the doctor by QR.",
@@ -137,9 +136,6 @@ export default function WelcomePage() {
           <HeroBackdrop />
           <section className={`${wrap} grid gap-12 py-12 md:grid-cols-[1.1fr_1fr] md:items-center md:py-20`}>
             <div className="flex flex-col gap-5">
-              <span className="w-fit rounded-full border border-[var(--c-primary)]/20 bg-[var(--c-tint)] px-3 py-1 text-xs font-semibold text-[var(--c-dark)]">
-                ✦ {COPY.pill}
-              </span>
               <h1 className={`${serif} text-4xl font-semibold leading-[1.08] text-balance md:text-6xl`}>{COPY.headline}</h1>
               <p className="max-w-prose text-lg text-[var(--c-muted)]">{COPY.subline}</p>
               <div className="flex flex-col gap-2">
