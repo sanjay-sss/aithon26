@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import MicButton from "@/components/ui/MicButton";
 import { PageTitle } from "@/components/ui/Card";
 import { fmtDate } from "@/components/ui/Cited";
 import { useLang } from "@/components/ui/lang";
@@ -137,6 +138,7 @@ export default function ChatPage() {
             className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-base focus-visible:outline-2 focus-visible:outline-primary"
           />
         </label>
+        <MicButton value={q} onChange={setQ} />
         <Button disabled={busy || !q.trim()} className="min-h-12">
           {t.chat.send}
         </Button>

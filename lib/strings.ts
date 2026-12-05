@@ -191,6 +191,13 @@ export const en = {
     facts: (n: number) => (n === 1 ? "1 fact read" : `${n} facts read`),
   },
 
+  voice: {
+    start: "Speak instead of typing",
+    stop: "Stop listening",
+    listening: "Listening…",
+    denied: "Allow the microphone in your browser to speak.",
+    failed: "Didn't catch that. Try again or type.",
+  },
   chatUi: {
     thinking: "Looking in the records…",
     error: "Could not get an answer. Please try again.",
@@ -409,6 +416,13 @@ export const ta: Strings = {
     facts: (n: number) => `${n} தகவல்கள் படிக்கப்பட்டன`,
   },
 
+  voice: {
+    start: "தட்டச்சுக்குப் பதிலாகப் பேசுங்கள்",
+    stop: "கேட்பதை நிறுத்து",
+    listening: "கேட்கிறது…",
+    denied: "பேச, உலாவியில் மைக்கை அனுமதிக்கவும்.",
+    failed: "சரியாகக் கேட்கவில்லை. மீண்டும் பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",
+  },
   chatUi: {
     thinking: "ஆவணங்களில் தேடுகிறது…",
     error: "பதிலைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",

@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import RecordReview from "@/components/screens/RecordReview";
 import { Button } from "@/components/ui/Button";
+import MicButton from "@/components/ui/MicButton";
 import { Card, PageTitle } from "@/components/ui/Card";
 import { useLang } from "@/components/ui/lang";
 import { Sparkle } from "@/components/ui/Sparkle";
@@ -76,13 +77,16 @@ export default function AddRecord() {
       <Card>
         <label className="block">
           <span className="mb-1 block text-sm text-muted">{t.records.noteLabel}</span>
-          <input
-            className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base focus-visible:outline-2 focus-visible:outline-primary"
-            value={note}
-            maxLength={300}
-            placeholder={t.records.notePlaceholder}
-            onChange={(e) => setNote(e.target.value)}
-          />
+          <span className="flex gap-2">
+            <input
+              className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base focus-visible:outline-2 focus-visible:outline-primary"
+              value={note}
+              maxLength={300}
+              placeholder={t.records.notePlaceholder}
+              onChange={(e) => setNote(e.target.value)}
+            />
+            <MicButton value={note} onChange={(v) => setNote(v.slice(0, 300))} />
+          </span>
           <span className="mt-1 block text-sm text-muted">{t.records.noteHelp}</span>
         </label>
       </Card>
