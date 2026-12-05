@@ -2,6 +2,7 @@
 -- Safe to rerun: clears the demo rows first.
 delete from public.records;
 delete from public.share_links;
+delete from public.events;      -- C26 "Reported by family" (run supabase/events.sql first)
 
 insert into public.records (id, provider, type, record_date, language, status, extracted) values
   ('00000000-0000-0000-0000-000000000001', 'Kovai Government Hospital', 'discharge_summary', '2026-08-14', 'en', 'confirmed', '{"medicines":[{"name":"Clopilet","generic":"Clopidogrel","dose":"75 mg","frequency":"1-0-0","source_text":"Tab. Clopilet 75 mg OD"},{"name":"Atorvastatin","generic":"Atorvastatin","dose":"40 mg","frequency":"0-0-1","source_text":"Tab. Atorvastatin 40 mg HS"},{"name":"Amlodipine","generic":"Amlodipine","dose":"5 mg","frequency":"1-0-0","source_text":"Tab. Amlodipine 5 mg OD"},{"name":"Metformin","generic":"Metformin","dose":"500 mg","frequency":"1-0-1","source_text":"Tab. Metformin 500 mg BD"}],"conditions":[{"name":"Ischemic stroke","source_text":"Diagnosis: Acute ischemic stroke (L MCA territory)"},{"name":"Hypertension","source_text":"K/C/O Systemic hypertension"},{"name":"Type 2 diabetes","source_text":"K/C/O Type 2 DM"}],"allergies":[],"tests":[],"follow_up":[{"kind":"visit","test_name":null,"text":"Review in neurology OPD after 6 weeks","source_text":"Review neuro OPD after 6 weeks"}]}'::jsonb),
