@@ -87,9 +87,11 @@ function Visit() {
       {!error && summary && (
         <div className={loading ? "opacity-60 transition-opacity" : "transition-opacity"} aria-busy={loading}>
           <SummaryBody s={summary} />
-          <ButtonLink href={`/share?type=${summary.visit_type}`} className="mt-6 w-full">
-            {t.summary.share}
-          </ButtonLink>
+          <div className="sticky bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 mt-6 lg:static">
+            <ButtonLink href={`/share?type=${summary.visit_type}`} className="w-full shadow-lg shadow-primary/20 lg:shadow-none">
+              {t.summary.share}
+            </ButtonLink>
+          </div>
         </div>
       )}
     </div>
