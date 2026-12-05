@@ -6,7 +6,7 @@ import type { Lang } from "./types";
 // The doctor view (/d/[code]) is English-only by design and does not use this file.
 
 export const en = {
-  appName: "Ramesh's Records",
+  appName: "Ninaivu",
   nav: { home: "Dashboard", records: "Records", summary: "For the doctor", chat: "Ask" },
   lang: { label: "Language", en: "English", ta: "தமிழ்" },
 
@@ -282,7 +282,7 @@ export const en = {
 export type Strings = typeof en;
 
 export const ta: Strings = {
-  appName: "ரமேஷின் ஆவணங்கள்",
+  appName: "நினைவு",
   nav: { home: "முகப்பு", records: "ஆவணங்கள்", summary: "மருத்துவருக்கு", chat: "கேளுங்கள்" },
   lang: { label: "மொழி", en: "English", ta: "தமிழ்" },
 

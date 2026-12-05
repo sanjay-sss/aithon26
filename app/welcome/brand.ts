@@ -1,2 +1,2 @@
-// Placeholder until the team picks the name (CareTrail · RecordReady · Kaval Health). Change it here only.
-export const PRODUCT_NAME = "CareTrail";
+// Product name (Tamil நினைவு, "remember"). Change it here and in lib/strings.ts (appName).
+export const PRODUCT_NAME = "Ninaivu";

@@ -13,7 +13,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 const notoTamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"] });
 
 export const metadata: Metadata = {
-  title: "Ramesh's Records – ready before, trusted during",
+  title: "Ninaivu – ready before, trusted during",
   description: "Medical history across providers, cited to source.",
 };
 
