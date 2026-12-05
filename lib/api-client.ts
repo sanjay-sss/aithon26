@@ -188,11 +188,15 @@ export function getMedicineInfo(generic: string, language: Lang): Promise<Medici
   return post<MedicineInfo>("/api/medicine", { generic, language });
 }
 
-/** Voice input: turn a recording (from MediaRecorder) into text. Returns "" when nothing was said. Takes 1-4 s. */
-export async function transcribeAudio(audio: Blob, language: Lang): Promise<string> {
+/**
+ * Voice input: turn a recording (from MediaRecorder) into text. Returns "" when nothing was said. Takes 1-4 s.
+ * fast = live preview while still recording (quicker model, no backup); the final call on stop leaves it false.
+ */
+export async function transcribeAudio(audio: Blob, language: Lang, fast = false): Promise<string> {
   const form = new FormData();
   form.append("audio", audio, "voice");
   form.append("language", language);
+  if (fast) form.append("fast", "1");
   const res = await fetch("/api/transcribe", { method: "POST", body: form });
   const data = (await res.json().catch(() => null)) as { text?: string; error?: string } | null;
   if (!res.ok || !data || data.error) throw new Error(data?.error ?? `/api/transcribe returned ${res.status}`);

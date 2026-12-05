@@ -1,8 +1,9 @@
 "use client";
 
-// Voice input for a text box. Tap to record, tap again to stop (or it stops itself at 60 s); a timer shows while
-// recording. The audio goes to our own /api/transcribe (Groq Whisper, Gemini as backup) and the words are added to
-// the box, so the caregiver can check and edit them before sending. Nothing is saved and the audio is not stored.
+// Voice input for a text box. Tap to record, speak as long as you like, tap again to stop (or it stops itself at
+// 60 s). Words appear in the box WHILE you speak (live preview every ~2 s with the fast Whisper model); on stop the
+// whole recording is transcribed once more with the accurate model and replaces the preview. The caregiver can
+// check and edit the text before sending. Nothing is saved and the audio is not stored.
 // Records with MediaRecorder, so it works the same in Chrome, Edge, Safari (iPhone) and Firefox, and does not stop
 // on a pause the way the browser's built-in speech recognition did. Needs https (or localhost) for the microphone.
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -12,6 +13,11 @@ import { useLang } from "./lang";
 const MAX_SECONDS = 60;
 /** Shorter than this is a mis-tap, not speech. */
 const MIN_MS = 600;
+/** Live preview: first one after 1.5 s of audio, then at most one every 2 s (and only one request at a time). */
+const PREVIEW_FIRST_MS = 1500;
+const PREVIEW_EVERY_MS = 2000;
+/** After a failed preview (e.g. rate limit), pause previews; the final transcription on stop still runs. */
+const PREVIEW_BACKOFF_MS = 8000;
 
 function canRecord() {
   return (
@@ -56,8 +62,15 @@ export default function MicButton({
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const chunks = useRef<Blob[]>([]);
+  const mime = useRef("audio/webm");
   const startedAt = useRef(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  // Live preview state. session changes on every start/stop, so a late preview reply is ignored.
+  const session = useRef(0);
+  const live = useRef(false);
+  const base = useRef(""); // what was in the box before this recording; the transcript is added after it
+  const preview = useRef(""); // latest live preview text
+  const previewState = useRef({ inFlight: false, lastAt: 0, sentChunks: 0, pausedUntil: 0 });
   const latest = useRef({ value, onChange, lang, maxLength });
   useEffect(() => {
     latest.current = { value, onChange, lang, maxLength };
@@ -65,6 +78,12 @@ export default function MicButton({
   useEffect(() => {
     onPhaseChange?.(phase);
   }, [phase, onPhaseChange]);
+
+  function write(text: string) {
+    const { onChange: set, maxLength: max } = latest.current;
+    const next = base.current ? `${base.current} ${text}` : text;
+    set(max ? next.slice(0, max) : next);
+  }
 
   function releaseMic() {
     if (timer.current) clearInterval(timer.current);
@@ -76,6 +95,8 @@ export default function MicButton({
   // Leaving the screen while recording: stop and free the microphone, don't transcribe.
   useEffect(
     () => () => {
+      session.current++;
+      live.current = false;
       if (recorder.current) recorder.current.ondataavailable = recorder.current.onstop = null;
       if (recorder.current?.state === "recording") recorder.current.stop();
       releaseMic();
@@ -91,6 +112,34 @@ export default function MicButton({
   }, [error]);
 
   if (!supported) return null;
+
+  /** Send the audio so far for a quick transcription and show it in the box. Called from the timer. */
+  function maybePreview() {
+    const p = previewState.current;
+    const now = Date.now();
+    if (!live.current || p.inFlight || now < p.pausedUntil) return;
+    if (now - startedAt.current < PREVIEW_FIRST_MS || now - p.lastAt < PREVIEW_EVERY_MS) return;
+    const n = chunks.current.length;
+    if (n === 0 || n === p.sentChunks) return; // nothing new since the last preview
+    const mine = session.current;
+    // All chunks from the start: the first one carries the file header, so the prefix is a valid file.
+    const audio = new Blob(chunks.current.slice(0, n), { type: mime.current });
+    p.inFlight = true;
+    p.lastAt = now;
+    p.sentChunks = n;
+    transcribeAudio(audio, latest.current.lang, true)
+      .then((text) => {
+        if (mine !== session.current || !live.current || !text.trim()) return;
+        preview.current = text.trim();
+        write(preview.current);
+      })
+      .catch(() => {
+        p.pausedUntil = Date.now() + PREVIEW_BACKOFF_MS;
+      })
+      .finally(() => {
+        p.inFlight = false;
+      });
+  }
 
   async function start() {
     setError(null);
@@ -116,36 +165,45 @@ export default function MicButton({
       setError(v.failed);
       return;
     }
+    session.current++;
     chunks.current = [];
+    mime.current = rec.mimeType || mimeType || "audio/webm";
+    base.current = latest.current.value.trim();
+    preview.current = "";
+    previewState.current = { inFlight: false, lastAt: 0, sentChunks: 0, pausedUntil: 0 };
     rec.ondataavailable = (e) => {
       if (e.data.size > 0) chunks.current.push(e.data);
     };
-    rec.onstop = () => void finish(rec.mimeType || mimeType || "audio/webm");
+    rec.onstop = () => void finish();
     recorder.current = rec;
-    rec.start(1000); // a chunk every second, so nothing is lost if the browser hiccups
+    rec.start(500); // a chunk every half second: feeds the live preview, and nothing is lost if the browser hiccups
 
     startedAt.current = Date.now();
+    live.current = true;
     setSeconds(0);
     setPhase("recording");
     timer.current = setInterval(() => {
       const s = Math.floor((Date.now() - startedAt.current) / 1000);
       setSeconds(s);
       if (s >= MAX_SECONDS) stop();
+      else maybePreview();
     }, 250);
   }
 
   function stop() {
+    live.current = false;
     if (timer.current) clearInterval(timer.current);
     timer.current = null;
     if (recorder.current?.state === "recording") recorder.current.stop(); // fires onstop -> finish
     else releaseMic();
   }
 
-  async function finish(mimeType: string) {
+  async function finish() {
     releaseMic();
     recorder.current = null;
+    const mine = ++session.current; // previews still in flight are ignored from here on
     const duration = Date.now() - startedAt.current;
-    const audio = new Blob(chunks.current, { type: mimeType });
+    const audio = new Blob(chunks.current, { type: mime.current });
     chunks.current = [];
     if (duration < MIN_MS || audio.size < 1000) {
       setPhase("idle");
@@ -155,19 +213,14 @@ export default function MicButton({
     setPhase("transcribing");
     try {
       const heard = (await transcribeAudio(audio, latest.current.lang)).trim();
-      if (!heard) {
-        setError(v.noSpeech);
-        return;
-      }
-      const { value: now, onChange: set, maxLength: max } = latest.current;
-      const base = now.trim();
-      const next = base ? `${base} ${heard}` : heard;
-      set(max ? next.slice(0, max) : next);
+      if (mine !== session.current) return;
+      if (heard) write(heard);
+      else if (!preview.current) setError(v.noSpeech); // keep the live text if the final pass heard nothing
     } catch (err) {
       console.error("[voice]", err);
-      setError(v.failed);
+      if (!preview.current) setError(v.failed); // the live preview text stays in the box
     } finally {
-      setPhase("idle");
+      if (mine === session.current) setPhase("idle");
     }
   }
 
