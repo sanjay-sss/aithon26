@@ -117,7 +117,7 @@ function SummaryBody({ s }: { s: Summary }) {
   );
 
   const gapItems = s.gaps.map((g, i) => (
-    <div key={i} className="rounded-lg bg-primary-soft p-3">
+    <div key={i} className="rounded-lg bg-check-soft p-3 text-check">
       <p className="text-sm">{g.message}</p>
       <div className="mt-2 flex flex-col gap-1">
         {g.kind === "dose_mismatch" && (
@@ -147,7 +147,7 @@ function SummaryBody({ s }: { s: Summary }) {
       <ol className="flex flex-col gap-3">
         {s.gaps.map((g, i) => (
           <li key={i} className="flex gap-3 rounded-lg border border-line p-3">
-            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-check-soft text-sm font-semibold text-check">
               {i + 1}
             </span>
             <div className="min-w-0 flex-1">
@@ -268,7 +268,7 @@ function SummaryBody({ s }: { s: Summary }) {
 function Fold({ title, tone, children }: { title: string; tone?: "gap"; children: React.ReactNode }) {
   return (
     <details
-      className={`group rounded-2xl border ${tone === "gap" ? "border-primary/30 bg-primary-soft" : "border-line bg-surface"}`}
+      className={`group rounded-2xl border ${tone === "gap" ? "border-check/25 bg-check-soft text-check" : "border-line bg-surface"}`}
     >
       <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold marker:hidden">
         <span>{title}</span>

@@ -77,6 +77,8 @@ export default function WelcomePage() {
 
       <main>
         {/* Hero */}
+        <div className="relative isolate overflow-hidden">
+        <HeroBackdrop />
         <section className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2 md:items-center md:py-24">
           <div className="flex flex-col gap-5">
             <h1 className="font-[family-name:var(--font-welcome-serif)] text-4xl font-semibold leading-[1.1] text-balance md:text-6xl">
@@ -91,9 +93,10 @@ export default function WelcomePage() {
           </div>
           <PileToPage />
         </section>
+        </div>
 
         {/* Problem */}
-        <section className="border-y border-[var(--c-line)] bg-white">
+        <section className="border-y border-[var(--c-line)] bg-[var(--c-ivory)]">
           <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-14">
             <div className="flex flex-col gap-2">
               <span className={eyebrow}>{COPY.problemEyebrow}</span>
@@ -152,7 +155,7 @@ export default function WelcomePage() {
         </section>
 
         {/* Who it's for + final call to action */}
-        <section className="border-t border-[var(--c-line)] bg-white">
+        <section className="border-t border-[var(--c-line)] bg-[var(--c-ivory)]">
           <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-14 md:flex-row md:items-center md:justify-between">
             <div className="flex max-w-xl flex-col gap-2">
               <h2 className="font-[family-name:var(--font-welcome-serif)] text-2xl font-semibold">{COPY.forTitle}</h2>
@@ -179,6 +182,30 @@ export default function WelcomePage() {
 }
 
 /** "A pile of papers → one clean page", drawn with plain cards. No patient details. */
+/**
+ * Hero background, drawn in code (no image download): a kolam-style dot grid that fades out,
+ * a soft saffron glow behind the illustration and two thin rings. Decorative only.
+ */
+function HeroBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+      <div
+        className="absolute inset-0 opacity-70"
+        style={{
+          backgroundImage: "radial-gradient(var(--c-line) 1.3px, transparent 1.4px)",
+          backgroundSize: "22px 22px",
+          maskImage: "radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%)",
+          WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 70% 40%, #000 30%, transparent 75%)",
+        }}
+      />
+      <div className="absolute -right-24 top-6 size-[34rem] rounded-full bg-[radial-gradient(circle,var(--c-tint)_0%,transparent_65%)] md:right-0" />
+      <div className="absolute -right-10 top-24 size-[26rem] rounded-full border border-[var(--c-primary)]/10 md:right-16" />
+      <div className="absolute right-6 top-44 size-[16rem] rounded-full border border-dashed border-[var(--c-primary)]/15 md:right-36" />
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[var(--c-paper)]" />
+    </div>
+  );
+}
+
 function PileToPage() {
   const sheets = ["Hospital A", "Clinic B", "Lab C", "Pharmacy D"];
   return (

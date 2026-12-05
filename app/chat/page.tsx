@@ -82,7 +82,7 @@ export default function ChatPage() {
             key={i}
             className={`max-w-[88%] rounded-2xl px-4 py-2.5 text-base leading-relaxed ${
               m.who === "me"
-                ? "self-end rounded-br-sm bg-primary text-white"
+                ? "self-end rounded-br-sm bg-foreground text-white"
                 : "self-start rounded-bl-sm border border-line bg-surface"
             }`}
           >
@@ -96,7 +96,7 @@ export default function ChatPage() {
                     <Link
                       key={id}
                       href="/records"
-                      className="rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary hover:underline"
+                      className="rounded-full bg-notice px-2.5 py-1 text-xs font-medium text-notice-ink hover:underline"
                     >
                       {r ? `${r.provider} · ${fmtDate(r.record_date)}` : t.records.title}
                     </Link>
@@ -108,9 +108,14 @@ export default function ChatPage() {
         ))}
 
         {busy && (
-          <p role="status" className="self-start text-sm text-muted">
+          <div role="status" className="flex items-center gap-2 self-start rounded-2xl rounded-bl-sm border border-line bg-surface px-4 py-3 text-sm text-muted">
+            <span aria-hidden className="flex gap-1">
+              {[0, 150, 300].map((d) => (
+                <span key={d} className="size-1.5 animate-bounce rounded-full bg-stamp motion-reduce:animate-none" style={{ animationDelay: `${d}ms` }} />
+              ))}
+            </span>
             {t.chatUi.thinking}
-          </p>
+          </div>
         )}
         <div ref={end} className="scroll-mb-40" />
       </div>
@@ -120,7 +125,7 @@ export default function ChatPage() {
           e.preventDefault();
           ask(q);
         }}
-        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] mt-4 flex gap-2 bg-background py-3 lg:bottom-0"
+        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] mt-4 flex gap-2 bg-page py-3 lg:bottom-0"
       >
         <label className="flex-1">
           <span className="sr-only">{t.chat.placeholder}</span>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "./lang";
+import { hasAppChrome } from "./nav";
 
 // Phone navigation: the same three tabs as the mockup (Records, Visit summary, Ask). Home = header logo.
 // lg and up use the Sidebar instead. Hidden on the doctor view (/d/...) and the mockup.
@@ -23,7 +24,7 @@ function Icon({ d, className = "size-6" }: { d: string; className?: string }) {
 export default function BottomNav() {
   const pathname = usePathname();
   const { t } = useLang();
-  if (pathname.startsWith("/d/") || pathname.startsWith("/mockup")) return null;
+  if (!hasAppChrome(pathname)) return null; // doctor view, mockup, marketing / sign-in (nav.ts)
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`));
   const tab = (href: string, label: string, icon: string) => {

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Card, SectionCard } from "@/components/ui/Card";
 import { useLang } from "@/components/ui/lang";
+import { Sparkle } from "@/components/ui/Sparkle";
 import type { ExtractResult, RecordDraft } from "@/lib/api-client";
 import type { Allergy, Condition, FollowUp, Lang, Medicine, RecordType, Test } from "@/lib/types";
 
@@ -37,7 +38,12 @@ export default function RecordReview({
   const [tests, setTests] = useState<Test[]>(read.extracted.tests);
   const [follow, setFollow] = useState<FollowUp[]>(read.extracted.follow_up);
 
-  const empty = meds.length + conds.length + allergies.length + tests.length + follow.length === 0;
+  const found = meds.length + conds.length + allergies.length + tests.length + follow.length;
+  const empty = found === 0;
+  const needGeneric = meds.filter((m) => !m.generic?.trim()).length;
+  // The photo next to the AI's reading, so each item can be checked against it.
+  // Not revoked on unmount: React dev mode runs effects twice and would drop the image; one URL per added record is negligible.
+  const [photoUrl] = useState(() => URL.createObjectURL(read.photo));
   const needProvider = !provider.trim();
 
   const draft = (): RecordDraft => ({
@@ -62,6 +68,26 @@ export default function RecordReview({
 
   return (
     <div className="flex flex-col gap-4">
+      <details className="group rounded-2xl border border-stamp/25 bg-notice/50">
+        <summary className="flex cursor-pointer list-none items-center gap-3 p-3 marker:hidden [&::-webkit-details-marker]:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local preview of the chosen photo */}
+          <img src={photoUrl} alt={t.add.photoAlt} className="size-16 shrink-0 rounded-lg border border-line object-cover" />
+          <span className="min-w-0 flex-1">
+            <span className="inline-flex items-center gap-1 text-xs font-semibold text-notice-ink">
+              <Sparkle /> {t.add.aiBadge}
+            </span>
+            <span className="mt-0.5 block text-sm font-medium text-ink">
+              {t.add.aiFound(found)}
+              {needGeneric > 0 && <span className="text-check"> · {t.add.aiNeedsGeneric(needGeneric)}</span>}
+            </span>
+            <span className="mt-0.5 block text-xs leading-snug text-muted">{t.add.aiReviewNote}</span>
+          </span>
+          <span aria-hidden className="text-muted transition-transform group-open:rotate-180">⌄</span>
+        </summary>
+        {/* eslint-disable-next-line @next/next/no-img-element -- local preview of the chosen photo */}
+        <img src={photoUrl} alt={t.add.photoAlt} className="mx-3 mb-3 max-h-[60vh] w-[calc(100%-1.5rem)] rounded-xl border border-line object-contain" />
+      </details>
+
       <Card>
         <Field label={t.add.provider}>
           <input className={input} value={provider} onChange={(e) => setProvider(e.target.value)} />
@@ -89,12 +115,12 @@ export default function RecordReview({
           {meds.map((m, i) => (
             <Item key={i} source={m.source_text} onRemove={() => drop(meds, setMeds, i)}>
               <p className="font-medium">
-                {m.name} {m.dose && <span className="font-mono text-sm">{m.dose}</span>}
-                {m.frequency && <span className="font-mono text-sm"> · {m.frequency}</span>}
+                {m.name} {m.dose && <span className="tabular-nums">{m.dose}</span>}
+                {m.frequency && <span className="text-sm font-normal tabular-nums text-muted"> · {m.frequency}</span>}
               </p>
               <Field label={t.add.genericLabel}>
                 <input
-                  className={`${input} ${m.generic?.trim() ? "" : "border-stamp bg-notice"}`}
+                  className={`${input} ${m.generic?.trim() ? "" : "border-check bg-check-soft"}`}
                   value={m.generic ?? ""}
                   placeholder={t.add.genericPlaceholder}
                   onChange={(e) => patch(meds, setMeds, i, { generic: e.target.value })}
@@ -130,7 +156,7 @@ export default function RecordReview({
           {tests.map((k, i) => (
             <Item key={i} source={k.source_text} onRemove={() => drop(tests, setTests, i)}>
               <p className="font-medium">
-                {k.name}: <span className="font-mono text-sm">{k.value} {k.unit}</span>
+                {k.name}: <span className="tabular-nums">{k.value} {k.unit}</span>
               </p>
             </Item>
           ))}
@@ -178,7 +204,7 @@ function Item({ source, onRemove, children }: { source: string; onRemove: () => 
     <div className="rounded-lg border border-line p-3">
       {children}
       {source && (
-        <p className="mt-2 whitespace-pre-wrap rounded border-l-4 border-primary/40 bg-background px-2 py-1 text-sm text-muted">
+        <p className="mt-2 whitespace-pre-wrap rounded border-l-4 border-stamp/40 bg-notice/50 px-2 py-1 text-sm text-muted">
           <span className="font-medium">{t.recordsUi.fromDocument}: </span>
           {source}
         </p>
