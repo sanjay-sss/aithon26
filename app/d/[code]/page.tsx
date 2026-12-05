@@ -12,12 +12,12 @@ import { getShare } from "@/lib/api-client";
 import type { SharedSnapshot, Summary, SummaryMedicine, VisitType } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Patient summary (synthetic demo)",
+  title: "Patient summary",
   robots: { index: false, follow: false },
 };
 
 const FOOTER = "Recorded facts from the documents listed. For the treating doctor to interpret.";
-const BANNER = "SYNTHETIC DEMO DATA – not a real patient";
+const BANNER = "Shared by the family · Read-only";
 const VISIT_LABEL: Record<VisitType, string> = {
   new_specialist: "New specialist visit",
   emergency: "Emergency",
