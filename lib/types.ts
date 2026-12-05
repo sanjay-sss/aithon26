@@ -113,7 +113,13 @@ export type Summary = {
   gaps: Gap[];
   not_yet_checked: NotYetChecked[];
   generated_at: string;
+  /** C26: events the caregiver reported (newest first). Not from a document: shown apart, never in the rules or chat. */
+  family_events?: FamilyEventItem[];
 };
+
+/** C26: one thing the family reported, e.g. "Fell in the bathroom". Caregiver's words, not a cited fact. */
+export type FamilyEvent = { id: string; event_date: string; text: string; created_at: string };
+export type FamilyEventItem = Pick<FamilyEvent, "event_date" | "text">;
 
 // ---------- API contracts ----------
 

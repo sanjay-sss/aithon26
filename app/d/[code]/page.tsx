@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 import { Cited, fmtDate } from "@/components/ui/Cited";
 import { SectionCard } from "@/components/ui/Card";
+import { FamilyEventList } from "@/components/ui/FamilyEventList";
 import { MOCK_RECORDS, MOCK_SUMMARY } from "@/lib/mock";
 import { PATIENT } from "@/lib/patient";
 import { getShare } from "@/lib/api-client";
@@ -43,6 +44,7 @@ async function load(code: string): Promise<Load> {
             },
           ],
           gaps: MOCK_SUMMARY.gaps.filter((g) => g.kind !== "no_allergy_recorded"),
+          family_events: [{ event_date: "2026-12-04", text: "Fell in the bathroom this morning, small cut on the forehead. Seemed a little confused for a few minutes." }],
         }
       : MOCK_SUMMARY;
     return {
@@ -211,9 +213,19 @@ function SummaryView({ share }: { share: NonNullable<SharedSnapshot> }) {
   );
 
   // Emergency: ordering of recorded facts (not advice). Other visits: gaps first, then the usual lists.
+  // C26: what the family reported. Their words, not a document: shown apart and labelled.
+  const family = (s.family_events?.length ?? 0) > 0 && (
+    <FamilyEventList
+      key="family"
+      items={s.family_events!}
+      title="Reported by the family"
+      note="The family's own words, not from a document."
+    />
+  );
+
   const sections = emergency
-    ? [allergies, thinnersBlock, medicines, needsChecking, conditions, discharge, tests, contact, gaps]
-    : [gaps, medicines, needsChecking, conditions, allergies, tests, followUps];
+    ? [allergies, thinnersBlock, medicines, needsChecking, family, conditions, discharge, tests, contact, gaps]
+    : [gaps, family, medicines, needsChecking, conditions, allergies, tests, followUps];
 
   return (
     <article className="flex flex-col gap-5">

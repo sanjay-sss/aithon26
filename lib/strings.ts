@@ -7,7 +7,7 @@ import type { Lang } from "./types";
 
 export const en = {
   appName: "Ramesh's Records",
-  nav: { home: "Dashboard", records: "Records", summary: "Visit summary", chat: "Ask" },
+  nav: { home: "Dashboard", records: "Records", summary: "For the doctor", chat: "Ask" },
   lang: { label: "Language", en: "English", ta: "தமிழ்" },
 
   landing: {
@@ -48,8 +48,15 @@ export const en = {
   },
 
   summary: {
-    title: "Visit summary",
-    chooseVisit: "Choose the visit type",
+    title: "For the doctor",
+    intro: "One page for the doctor, built only from Ramesh's checked records. Tap any item to see the paper it came from.",
+    steps: ["Pick the visit", "Check the page", "Share by QR"],
+    chooseVisit: "Which visit is this?",
+    visitHelp: {
+      new_specialist: "A doctor seeing Ramesh for the first time: the full picture, plus questions to ask.",
+      emergency: "Allergies and blood thinners first, so a doctor sees them in seconds.",
+      follow_up: "Current medicines, and the tests and follow-ups asked for at earlier visits.",
+    },
     medicines: "Medicines",
     bloodThinners: "Blood thinners and insulin on record",
     conditions: "Conditions",
@@ -205,6 +212,22 @@ export const en = {
     empty: "Ask a question about Ramesh's checked records.",
   },
 
+  // C26: events the family reports (not from a document).
+  events: {
+    title: "Reported by family",
+    sub: "A fall, fever, a missed dose: anything you noticed, with the date. Shown to the doctor, labelled as your words.",
+    add: "Add an event",
+    dateLabel: "When",
+    textLabel: "What happened",
+    placeholder: "e.g. Fell in the bathroom this morning, small cut on the forehead",
+    save: "Save event",
+    saved: "Saved. It now shows on the doctor's page.",
+    empty: "Nothing reported yet.",
+    loadError: "Could not load events.",
+    saveError: "Could not save. Please try again.",
+    notDocument: "Family's words, not from a document",
+  },
+
   dash: {
     overview: "Overview",
     recordsTile: "Records",
@@ -232,7 +255,7 @@ export type Strings = typeof en;
 
 export const ta: Strings = {
   appName: "ரமேஷின் ஆவணங்கள்",
-  nav: { home: "முகப்பு", records: "ஆவணங்கள்", summary: "சந்திப்பு சுருக்கம்", chat: "கேளுங்கள்" },
+  nav: { home: "முகப்பு", records: "ஆவணங்கள்", summary: "மருத்துவருக்கு", chat: "கேளுங்கள்" },
   lang: { label: "மொழி", en: "English", ta: "தமிழ்" },
 
   landing: {
@@ -273,8 +296,15 @@ export const ta: Strings = {
   },
 
   summary: {
-    title: "மருத்துவ சந்திப்பு சுருக்கம்",
-    chooseVisit: "சந்திப்பு வகையைத் தேர்ந்தெடுங்கள்",
+    title: "மருத்துவருக்கான சுருக்கம்",
+    intro: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து மட்டுமே உருவான, மருத்துவருக்கான ஒரு பக்கம். எந்தத் தகவலைத் தொட்டாலும் அது வந்த ஆவணம் தெரியும்.",
+    steps: ["சந்திப்பைத் தேர்வு செய்யுங்கள்", "பக்கத்தைச் சரிபாருங்கள்", "QR மூலம் பகிருங்கள்"],
+    chooseVisit: "இது எந்த வகைச் சந்திப்பு?",
+    visitHelp: {
+      new_specialist: "முதல் முறையாகப் பார்க்கும் மருத்துவருக்கு: முழு விவரமும், கேட்க வேண்டிய கேள்விகளும்.",
+      emergency: "ஒவ்வாமைகளும் இரத்தம் மெலிக்கும் மருந்துகளும் முதலில் — மருத்துவர் சில நொடிகளில் பார்க்கலாம்.",
+      follow_up: "தற்போதைய மருந்துகளும், முந்தைய சந்திப்புகளில் கேட்கப்பட்ட பரிசோதனைகளும் தொடர் சந்திப்புகளும்.",
+    },
     medicines: "மருந்துகள்",
     bloodThinners: "பதிவில் உள்ள இரத்தம் மெலிக்கும் மருந்துகள் மற்றும் இன்சுலின்",
     conditions: "நோய் நிலைகள்",
@@ -428,6 +458,21 @@ export const ta: Strings = {
     error: "பதிலைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "ஸ்டேடினை நிறுத்தலாமா?"],
     empty: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களைப் பற்றி கேள்வி கேளுங்கள்.",
+  },
+
+  events: {
+    title: "குடும்பம் தெரிவித்தவை",
+    sub: "விழுதல், காய்ச்சல், மருந்து தவறியது — நீங்கள் கவனித்த எதையும் தேதியுடன் எழுதுங்கள். இது உங்கள் வார்த்தைகள் என்ற குறிப்புடன் மருத்துவருக்குக் காட்டப்படும்.",
+    add: "நிகழ்வைச் சேர்",
+    dateLabel: "எப்போது",
+    textLabel: "என்ன நடந்தது",
+    placeholder: "எ.கா. இன்று காலை குளியலறையில் விழுந்தார், நெற்றியில் சிறு காயம்",
+    save: "நிகழ்வைச் சேமி",
+    saved: "சேமிக்கப்பட்டது. இது மருத்துவரின் பக்கத்தில் தெரியும்.",
+    empty: "இதுவரை எதுவும் தெரிவிக்கப்படவில்லை.",
+    loadError: "நிகழ்வுகளை ஏற்ற முடியவில்லை.",
+    saveError: "சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    notDocument: "குடும்பத்தின் வார்த்தைகள், ஆவணத்திலிருந்து அல்ல",
   },
 
   dash: {
