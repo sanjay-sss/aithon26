@@ -3,7 +3,7 @@
 // This gates the screens only: the demo database itself is open (synthetic data). Per-user access (RLS) is a next step.
 import { supabase } from "./supabase";
 
-const DEMO_KEY = "caretrail-demo";
+const DEMO_KEY = "ninaivu-demo";
 
 /** "Continue to the demo" on the login page. */
 export function startDemo() {

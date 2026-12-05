@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { startDemo } from "@/lib/auth";
 import { authClient } from "./auth-client";
+import { Logo } from "@/components/ui/Logo";
 import { PRODUCT_NAME } from "./brand";
 
 // Sign-in and sign-up with Supabase email/password; the app (AuthGate) needs this session or "Continue to the demo".
@@ -76,8 +77,8 @@ export default function AuthForm({ mode }: { mode: Mode }) {
 
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-6 px-4 py-10">
-      <Link href="/welcome" className="font-[family-name:var(--font-welcome-serif)] text-xl font-semibold text-[var(--c-dark)]">
-        {PRODUCT_NAME}
+      <Link href="/welcome" aria-label={PRODUCT_NAME} className="w-fit">
+        <Logo className="h-16" priority />
       </Link>
 
       <div className="flex flex-col gap-2">

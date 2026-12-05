@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { PRODUCT_NAME } from "./brand";
 import Steps from "./Steps";
 
@@ -63,9 +64,9 @@ export default function WelcomePage() {
     <>
       <header className="sticky top-0 z-10 border-b border-[var(--c-line)] bg-[var(--c-paper)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-          <span className="font-[family-name:var(--font-welcome-serif)] text-xl font-semibold text-[var(--c-dark)]">
-            {PRODUCT_NAME}
-          </span>
+          <Link href="/welcome" aria-label={PRODUCT_NAME} className="flex items-center">
+            <Logo variant="name" className="h-9" priority />
+          </Link>
           <div className="flex items-center gap-2">
             <Link href="/welcome/login" className="inline-flex min-h-11 items-center rounded-xl bg-[var(--c-primary)] px-5 text-sm font-semibold text-white hover:bg-[var(--c-dark)]">
               {COPY.logIn}

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageSwitch from "./LanguageSwitch";
 import LogoutButton from "./LogoutButton";
+import { Logo } from "./Logo";
 import { useLang } from "./lang";
 import { hasAppChrome } from "./nav";
 
@@ -16,12 +17,9 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur lg:hidden">
-      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-2.5">
-        <Link href="/" className="flex min-w-0 items-center gap-2 font-semibold text-ink">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary text-sm text-white" aria-hidden>
-            R
-          </span>
-          <span className="truncate">{t.appName}</span>
+      <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-1.5">
+        <Link href="/" aria-label={t.appName} className="flex min-w-0 items-center">
+          <Logo className="h-10" />
         </Link>
         <div className="flex shrink-0 items-center gap-1">
           <LanguageSwitch compact />

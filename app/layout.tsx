@@ -4,6 +4,7 @@ import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Tamil } from "next/font/google"
 import AuthGate from "@/components/ui/AuthGate";
 import BottomNav from "@/components/ui/BottomNav";
 import RouteLoader from "@/components/ui/RouteLoader";
+import Splash from "@/components/ui/Splash";
 import Sidebar from "@/components/ui/Sidebar";
 import SiteHeader from "@/components/ui/SiteHeader";
 import "./globals.css";
@@ -13,7 +14,7 @@ const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"
 const notoTamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"] });
 
 export const metadata: Metadata = {
-  title: "Ramesh's Records – ready before, trusted during",
+  title: "Ninaivu – ready before, trusted during",
   description: "Medical history across providers, cited to source.",
 };
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${plex.variable} ${plexMono.variable} ${notoTamil.variable} h-full antialiased`}>
       <body className="min-h-full lg:flex">
+        <Splash />
         {/* usePathname() needs a Suspense boundary in this Next version */}
         <Suspense fallback={null}>
           <RouteLoader />

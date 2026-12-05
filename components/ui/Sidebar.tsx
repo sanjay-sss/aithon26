@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageSwitch from "./LanguageSwitch";
 import LogoutButton from "./LogoutButton";
+import { Logo } from "./Logo";
 import { useLang } from "./lang";
 import { hasAppChrome, ICONS, isActive } from "./nav";
 
@@ -24,8 +25,8 @@ export default function Sidebar() {
 
   return (
     <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-line bg-surface px-4 py-6 lg:flex">
-      <Link href="/" className="px-2 text-lg font-semibold text-primary">
-        {t.appName}
+      <Link href="/" aria-label={t.appName} className="w-fit px-1">
+        <Logo className="h-16" />
       </Link>
 
       <Link

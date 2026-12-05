@@ -78,3 +78,52 @@ body {
   0%, 100% { transform: scaleY(0.25); }
   50% { transform: scaleY(1); }
 }
+
+/* Splash (components/ui/Splash.tsx): logo reveal with ripples, then an iris opens from the centre.
+   Total 2.6 s. @property lets the mask radius animate; where unsupported the overlay simply fades. */
+@property --splash-r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+.splash {
+  --splash-r: 0%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--splash-r), #000 calc(var(--splash-r) + 0.5%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--splash-r), #000 calc(var(--splash-r) + 0.5%));
+  animation: splash-open 0.9s cubic-bezier(0.65, 0, 0.35, 1) 1.7s forwards;
+}
+.splash-logo {
+  animation: splash-logo 1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+.splash-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6rem;
+  height: 6rem;
+  margin: -3rem 0 0 -3rem;
+  border-radius: 9999px;
+  border: 2px solid var(--primary);
+  opacity: 0;
+  animation: splash-ring 1.5s ease-out both;
+}
+@keyframes splash-logo {
+  from { opacity: 0; transform: scale(0.6); clip-path: circle(0% at 50% 50%); }
+  to { opacity: 1; transform: scale(1); clip-path: circle(75% at 50% 50%); }
+}
+@keyframes splash-ring {
+  0% { opacity: 0.55; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(9); }
+}
+@keyframes splash-open {
+  from { --splash-r: 0%; }
+  to { --splash-r: 150%; visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash { mask-image: none; -webkit-mask-image: none; animation: splash-fade 0.4s ease 0.8s forwards; }
+  .splash-logo { animation: none; }
+  .splash-ring { display: none; }
+  @keyframes splash-fade { to { opacity: 0; visibility: hidden; } }
+}
+
+
