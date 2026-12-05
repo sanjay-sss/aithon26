@@ -61,6 +61,25 @@ const MSG = {
 };
 
 /**
+ * "Questions to ask the doctor": each gap as a question the caregiver can read out or show.
+ * Questions only, never advice: the doctor decides. Written in code for both languages (no AI).
+ */
+const QUESTION = {
+  doseMismatch: (lang: Lang, g: string, dose: string, prov: string, type: RecordType, date: string | null, laterDose: string, laterName: string | null, laterProv: string, laterType: RecordType, laterDate: string | null) =>
+    lang === "ta"
+      ? `${prov} ${TYPE_LABEL.ta[type]} (${fmt(date, "ta")}) இல் ${g} ${dose} என்று உள்ளது; ஆனால் ${laterProv} ${TYPE_LABEL.ta[laterType]} (${fmt(laterDate, "ta")}) இல் ${laterName ?? g} ${laterDose} என்று உள்ளது. அவர் எந்த அளவை எடுத்துக்கொள்ள வேண்டும்?`
+      : `The ${prov} ${TYPE_LABEL.en[type]} (${fmt(date, "en")}) says ${g} ${dose}, but the ${laterProv} ${TYPE_LABEL.en[laterType]} (${fmt(laterDate, "en")}) shows ${laterName ?? g} ${laterDose}. Which dose should he take?`,
+  missingTest: (lang: Lang, text: string, prov: string, date: string | null) =>
+    lang === "ta"
+      ? `${prov} (${fmt(date, "ta")}) "${text}" என்று கேட்டிருந்தார்கள். அந்தப் பரிசோதனை பதிவுகளில் இல்லை. அதை இப்போது செய்ய வேண்டுமா?`
+      : `${prov} (${fmt(date, "en")}) asked for "${text}". That test isn't in the records. Should it be done now?`,
+  noAllergy: (lang: Lang) =>
+    lang === "ta"
+      ? "அவருடைய எந்தப் பதிவிலும் ஒவ்வாமை குறிப்பிடப்படவில்லை. குறித்துக்கொள்ள வேண்டிய ஒவ்வாமை ஏதேனும் அவருக்கு உள்ளதா?"
+      : "No allergy is recorded in any of his records. Does he have any allergy we should note?",
+};
+
+/**
  * Build the visit summary from ALL records (confirmed + ai_read).
  * Only confirmed records feed the facts and rules; ai_read records are listed as "not yet checked".
  * language = wording of gap messages only ("ta" for the family screen; the doctor share always uses "en").
@@ -114,6 +133,7 @@ export function buildSummary(records: MedicalRecord[], visitType: VisitType, lan
         prescribed: med,
         later,
         message: MSG.doseMismatch(language, med.generic, med.dose, med.provider, rx.type, med.record_date, later.dose, laterName, later.provider, laterType, later.record_date),
+        question: QUESTION.doseMismatch(language, med.generic, med.dose, med.provider, rx.type, med.record_date, later.dose, laterName, later.provider, laterType, later.record_date),
       });
     }
   }
@@ -142,6 +162,7 @@ export function buildSummary(records: MedicalRecord[], visitType: VisitType, lan
           kind: "missing_follow_up_test",
           follow_up: fu,
           message: MSG.missingTest(language, f.text, r.provider, r.record_date, f.test_name),
+          question: QUESTION.missingTest(language, f.text, r.provider, r.record_date),
         });
       }
     }
@@ -166,7 +187,7 @@ export function buildSummary(records: MedicalRecord[], visitType: VisitType, lan
 
   // Rule 4
   if (allergies.length === 0) {
-    gaps.push({ kind: "no_allergy_recorded", message: MSG.noAllergy(language) });
+    gaps.push({ kind: "no_allergy_recorded", message: MSG.noAllergy(language), question: QUESTION.noAllergy(language) });
   }
 
   // Rule 7: medicines with no generic yet.

@@ -140,6 +140,36 @@ function SummaryBody({ s }: { s: Summary }) {
       <Fold key="gaps" title={x.thingsToCheck(s.gaps.length)} tone="gap">{gapItems}</Fold>
     ));
 
+  // "Questions to ask the doctor": each gap as a question, with the records it comes from (caregiver side only).
+  const questions = !emergency && s.gaps.length > 0 && (
+    <SectionCard title={x.questionsTitle} key="questions">
+      <p className="-mt-1 text-sm text-muted">{x.questionsSub}</p>
+      <ol className="flex flex-col gap-3">
+        {s.gaps.map((g, i) => (
+          <li key={i} className="flex gap-3 rounded-lg border border-line p-3">
+            <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
+              {i + 1}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-base leading-relaxed">{g.question}</p>
+              {g.kind !== "no_allergy_recorded" && (
+                <div className="mt-2 flex flex-col gap-1">
+                  {g.kind === "dose_mismatch" && (
+                    <>
+                      <Cited source={g.prescribed} label={`${g.prescribed.generic} ${g.prescribed.dose}`} showLabel={x.source} />
+                      <Cited source={g.later} label={`${g.later.name} ${g.later.dose}`} showLabel={x.source} />
+                    </>
+                  )}
+                  {g.kind === "missing_follow_up_test" && <Cited source={g.follow_up} label={g.follow_up.text} showLabel={x.source} />}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </SectionCard>
+  );
+
   const allergies = (
     <SectionCard title={x.allergies} key="allergies">
       {s.allergies.length === 0 ? (
@@ -209,6 +239,7 @@ function SummaryBody({ s }: { s: Summary }) {
     ? [allergies, thinnersBlock, medicines, needsChecking, conditions, discharge, tests, contact, gaps]
     : [
         gaps,
+        questions,
         medicines,
         needsChecking,
         <Fold key="conditions-allergies" title={x.conditionsAllergies}>{conditions}{allergies}</Fold>,

@@ -70,6 +70,8 @@ export const en = {
     emergencySummary: "Emergency summary",
     changeVisit: "Change visit type",
     otherMedicines: "Other current medicines",
+    questionsTitle: "Questions to ask the doctor",
+    questionsSub: "Read these out or show this screen. The app doesn't advise; the doctor decides.",
     genericNotConfirmed: "Generic name not confirmed",
     loadError: "Could not load the summary. Please try again.",
   },
@@ -185,7 +187,7 @@ export const en = {
   chatUi: {
     thinking: "Looking in the records…",
     error: "Could not get an answer. Please try again.",
-    suggestions: ["What tablets does Appa take?", "Does he have any allergies?", "What was his last HbA1c?"],
+    suggestions: ["What tablets does Appa take?", "Does he have any allergies?", "Should he stop the statin?"],
     empty: "Ask a question about Ramesh's checked records.",
   },
 
@@ -279,6 +281,8 @@ export const ta: Strings = {
     emergencySummary: "அவசர சுருக்கம்",
     changeVisit: "சந்திப்பு வகையை மாற்று",
     otherMedicines: "மற்ற தற்போதைய மருந்துகள்",
+    questionsTitle: "மருத்துவரிடம் கேட்க வேண்டிய கேள்விகள்",
+    questionsSub: "இவற்றைப் படித்துக் காட்டுங்கள் அல்லது இந்தத் திரையைக் காட்டுங்கள். ஆப் ஆலோசனை தராது; மருத்துவரே முடிவு செய்வார்.",
     genericNotConfirmed: "பொது மருந்துப் பெயர் உறுதி செய்யப்படவில்லை",
     loadError: "சுருக்கத்தை ஏற்ற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
   },
@@ -394,7 +398,7 @@ export const ta: Strings = {
   chatUi: {
     thinking: "ஆவணங்களில் தேடுகிறது…",
     error: "பதிலைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-    suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "அவரது கடைசி HbA1c எவ்வளவு?"],
+    suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "ஸ்டேடினை நிறுத்தலாமா?"],
     empty: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களைப் பற்றி கேள்வி கேளுங்கள்.",
   },
 

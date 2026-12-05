@@ -177,13 +177,15 @@ export const MOCK_SUMMARY: Summary = {
       prescribed: { name: "Atorvastatin", generic: "Atorvastatin", dose: "80 mg", frequency: "0-0-1", high_attention: false, ...src(2, "Atorvastatin 80 mg 0-0-1") },
       later: { name: "Atorva", generic: "Atorvastatin", dose: "40 mg", frequency: "", high_attention: false, ...src(4, "ATORVA 40 x30") },
       message: "Atorvastatin: 80 mg on the Sri Ranga Neuro Clinic prescription (08 Oct 2026); 40 mg (Atorva 40) on the Sri Murugan Medicals bill (20 Nov 2026). The doses differ.",
+      question: "The Sri Ranga Neuro Clinic prescription (08 Oct 2026) says Atorvastatin 80 mg, but the Sri Murugan Medicals bill (20 Nov 2026) shows Atorva 40 mg. Which dose should he take?",
     },
     {
       kind: "missing_follow_up_test",
       follow_up: { kind: "test", test_name: "Lipid profile", text: "Repeat lipid profile after 6 weeks", ...src(2, "Repeat lipid profile after 6 wks") },
       message: "Follow-up \"Repeat lipid profile after 6 weeks\" (Sri Ranga Neuro Clinic, 08 Oct 2026): no lipid profile report after that date is in the records.",
+      question: "Sri Ranga Neuro Clinic (08 Oct 2026) asked for \"Repeat lipid profile after 6 weeks\". That test isn't in the records. Should it be done now?",
     },
-    { kind: "no_allergy_recorded", message: "No allergy is recorded in any checked record." },
+    { kind: "no_allergy_recorded", message: "No allergy is recorded in any checked record.", question: "No allergy is recorded in any of his records. Does he have any allergy we should note?" },
   ],
   not_yet_checked: [
     { record_id: MOCK_RECORDS[5].id, provider: MOCK_RECORDS[5].provider, record_date: MOCK_RECORDS[5].record_date, type: "prescription" },
