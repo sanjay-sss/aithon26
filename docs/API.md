@@ -131,6 +131,33 @@ Working example: `app/share/page.tsx`.
 - Advice questions ("Should he stop the statin?") return the fixed no-advice reply. Questions with no answer return "Not in the records." In both cases `record_ids` is `[]`.
 - Use `record_ids` to show source chips: look the ids up in `getRecords()`.
 
+## `getMedicineInfo(generic, language): Promise<MedicineInfo>`
+
+"About this medicine", for the ✨ button next to each medicine. Pass `medicine.generic` from the summary. No AI, under 1 s, always the same answer. Type: `MedicineInfo` in `lib/medicine.ts`.
+
+```ts
+{
+  generic: "Atorvastatin",
+  about: { text: "A medicine that lowers cholesterol (fats) in the blood…", source: "General information, simplified from MedlinePlus…" } | null,
+  current: { name_as_written, dose: "80 mg", frequency: "0-0-1", how_to_take: "1 at night (once a day)", provider, record_date, source_text } | null,
+  attention: { message: "Atorvastatin: 80 mg on the Sri Ranga… 40 mg on the bill… The doses differ.", question } | null,
+  history: [ // oldest first
+    { record_id, provider, record_date, record_type, type_label: "prescription", name_as_written, dose, frequency,
+      how_to_take: "1 at night (once a day) · at bedtime" | null, change: "Dose changed: 40 mg → 80 mg", source_text }
+  ],
+  disclaimer: "For understanding only. Don't start, stop or change any medicine without asking his doctor."
+}
+```
+
+- `about: null` means the medicine is not in our fixed list: hide that part (don't fill it in another way).
+- `how_to_take: null` means nothing was written (most bills): hide it.
+- Always show `disclaimer`. All text is already in the requested language (en/ta).
+- Caregiver screens only, not the doctor view.
+
+## `transcribeAudio(audio, language): Promise<string>`
+
+Voice input. Most screens don't call this directly: put `<MicButton value={text} onChange={setText} maxLength={500} />` next to a text box (`components/ui/MicButton.tsx`). It records until the user taps stop (60 s at most), sends the recording to `/api/transcribe` (Groq Whisper, with Gemini as backup) and adds the words to the box for the user to check. Returns `""` when nobody spoke. Takes 1–4 s. The audio is not stored. Used in chat, the record note, and "Add an event".
+
 ## `getShare(code): Promise<SharedSnapshot>`
 
 For the doctor view, `app/d/[code]/page.tsx`. It works in a server component.

@@ -1,6 +1,7 @@
 // Data functions for the screens (Sarvesh's 13:25 task list). Screens call these; no fetch code in screens.
 // Each function throws an Error on failure, so a screen can catch and show t.common.tryAgain.
 // Everything here is browser-safe: the AI runs only inside our own /api routes, and Supabase uses the public anon key.
+import type { MedicineInfo } from "./medicine";
 import { normalizeExtracted } from "./normalize";
 import { supabase } from "./supabase";
 import type {
@@ -177,6 +178,25 @@ export function createShare(visitType: VisitType): Promise<ShareResponse> {
 /** Ask about the confirmed records. Advice questions get the fixed no-advice reply (record_ids = []). */
 export function askChat(question: string, language: Lang): Promise<ChatResponse> {
   return post<ChatResponse>("/api/chat", { question, language });
+}
+
+/**
+ * "About this medicine" (✨ button next to a medicine). Pass the medicine's `generic` (e.g. "Atorvastatin").
+ * No AI, < 1 s: general description (fixed list), decoded instructions ("0-0-1" -> "1 at night"), record history.
+ */
+export function getMedicineInfo(generic: string, language: Lang): Promise<MedicineInfo> {
+  return post<MedicineInfo>("/api/medicine", { generic, language });
+}
+
+/** Voice input: turn a recording (from MediaRecorder) into text. Returns "" when nothing was said. Takes 1-4 s. */
+export async function transcribeAudio(audio: Blob, language: Lang): Promise<string> {
+  const form = new FormData();
+  form.append("audio", audio, "voice");
+  form.append("language", language);
+  const res = await fetch("/api/transcribe", { method: "POST", body: form });
+  const data = (await res.json().catch(() => null)) as { text?: string; error?: string } | null;
+  if (!res.ok || !data || data.error) throw new Error(data?.error ?? `/api/transcribe returned ${res.status}`);
+  return data.text ?? "";
 }
 
 /** The doctor's snapshot for a share code, or null when the code is unknown or expired. Works on the server too. */

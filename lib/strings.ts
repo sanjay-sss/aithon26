@@ -213,10 +213,14 @@ export const en = {
 
   voice: {
     start: "Speak instead of typing",
-    stop: "Stop listening",
-    listening: "Listening…",
-    denied: "Allow the microphone in your browser to speak.",
-    failed: "Didn't catch that. Try again or type.",
+    stop: "Stop recording",
+    recording: "Recording… tap to stop",
+    transcribing: "Writing what you said…",
+    denied: "Allow the microphone for this site in your browser settings, then try again.",
+    noMic: "No microphone found on this device.",
+    tooShort: "Tap the mic, speak, then tap again to stop.",
+    noSpeech: "Didn't hear any words. Speak a little louder and try again.",
+    failed: "Couldn't turn that into text. Try again or type.",
   },
   chatUi: {
     thinking: "Looking in the records…",
@@ -474,10 +478,14 @@ export const ta: Strings = {
 
   voice: {
     start: "தட்டச்சுக்குப் பதிலாகப் பேசுங்கள்",
-    stop: "கேட்பதை நிறுத்து",
-    listening: "கேட்கிறது…",
-    denied: "பேச, உலாவியில் மைக்கை அனுமதிக்கவும்.",
-    failed: "சரியாகக் கேட்கவில்லை. மீண்டும் பேசுங்கள் அல்லது தட்டச்சு செய்யுங்கள்.",
+    stop: "பதிவை நிறுத்து",
+    recording: "பதிவாகிறது… நிறுத்த தட்டவும்",
+    transcribing: "நீங்கள் சொன்னதை எழுதுகிறது…",
+    denied: "உலாவி அமைப்புகளில் இந்தத் தளத்திற்கு மைக்கை அனுமதித்து, மீண்டும் முயலவும்.",
+    noMic: "இந்தச் சாதனத்தில் மைக் இல்லை.",
+    tooShort: "மைக்கைத் தட்டி, பேசி, நிறுத்த மீண்டும் தட்டவும்.",
+    noSpeech: "வார்த்தைகள் கேட்கவில்லை. சற்று சத்தமாகப் பேசி மீண்டும் முயலவும்.",
+    failed: "உரையாக மாற்ற முடியவில்லை. மீண்டும் முயலவும் அல்லது தட்டச்சு செய்யவும்.",
   },
   chatUi: {
     thinking: "ஆவணங்களில் தேடுகிறது…",

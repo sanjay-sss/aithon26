@@ -280,3 +280,62 @@ async function askGroq(prompt: string, system?: string, image?: AiImage, json = 
   const data = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   return { text: data.choices?.[0]?.message?.content ?? "", provider: "groq", model };
 }
+
+// ---------- Speech to text (voice input) ----------
+// Groq Whisper first (free, ~20 requests/min, handles Tamil), then Gemini with the audio inline as backup.
+// Whisper's "prompt" is a spelling hint, not an instruction: it helps with names and medicine words.
+const WHISPER_HINT =
+  "Ramesh, Lakshmi, stroke, MRI, CT scan, HbA1c, lipid profile, Atorvastatin, Clopidogrel, Aspirin, Metformin, " +
+  "Amlodipine, Telmisartan, Penicillin, neurology, cardiology, Coimbatore, GKNM, KMCH, PSG.";
+
+/** Whisper sometimes "hears" these in silence or noise. */
+const PHANTOM = /^(thank you\.?|thanks for watching!?|you|bye\.?|\.+|நன்றி\.?)$/i;
+
+type WhisperResponse = { text?: string; segments?: { text: string; no_speech_prob?: number }[] };
+
+export async function transcribe(audio: Blob, mimeType: string, lang: "en" | "ta"): Promise<AiResult> {
+  const errors: string[] = [];
+  if (process.env.GROQ_API_KEY) {
+    const model = process.env.GROQ_WHISPER_MODEL || "whisper-large-v3";
+    try {
+      const ext = /mp4|m4a|aac/.test(mimeType) ? "m4a" : /ogg/.test(mimeType) ? "ogg" : /wav/.test(mimeType) ? "wav" : "webm";
+      const form = new FormData();
+      form.append("file", new File([audio], `voice.${ext}`, { type: mimeType.split(";")[0] }));
+      form.append("model", model);
+      form.append("language", lang);
+      form.append("temperature", "0");
+      form.append("response_format", "verbose_json");
+      form.append("prompt", WHISPER_HINT);
+      const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+        body: form,
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) throw new Error(`Groq ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      const data = (await res.json()) as WhisperResponse;
+      // Drop pieces Whisper itself thinks are silence (the usual source of made-up words).
+      const text = data.segments
+        ? data.segments.filter((s) => (s.no_speech_prob ?? 0) < 0.6).map((s) => s.text).join(" ")
+        : data.text ?? "";
+      const clean = text.replace(/\s+/g, " ").trim();
+      return { text: PHANTOM.test(clean) ? "" : clean, provider: "groq", model };
+    } catch (err) {
+      errors.push(err instanceof Error ? err.message : String(err));
+      console.warn("[ai] Groq Whisper failed, trying Gemini:", errors[0].slice(0, 120));
+    }
+  }
+  if (geminiKeys().length > 0) {
+    const base64 = Buffer.from(await audio.arrayBuffer()).toString("base64");
+    const result = await askGemini(
+      "Write down exactly what is said in this recording, word for word. Tamil words in Tamil script, English words " +
+        "(including medicine names) in English. Do not translate, summarise or add anything. " +
+        "If nobody speaks, reply with nothing at all.",
+      undefined,
+      { base64, mimeType: mimeType.split(";")[0] },
+    );
+    const clean = result.text.replace(/\s+/g, " ").trim();
+    return { ...result, text: PHANTOM.test(clean) ? "" : clean };
+  }
+  throw new Error(errors[0] ?? "No speech-to-text key set (GROQ_API_KEY or GEMINI_API_KEY)");
+}

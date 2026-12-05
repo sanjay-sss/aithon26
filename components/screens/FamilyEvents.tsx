@@ -6,6 +6,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { FamilyEventList } from "@/components/ui/FamilyEventList";
+import MicButton from "@/components/ui/MicButton";
 import { useLang } from "@/components/ui/lang";
 import { addEvent, getEvents } from "@/lib/api-client";
 import type { FamilyEvent } from "@/lib/types";
@@ -80,18 +81,22 @@ export default function FamilyEvents() {
             <span className="mb-1 block text-sm text-muted">{e.dateLabel}</span>
             <input type="date" required max={todayIST()} className={input} value={date} onChange={(x) => setDate(x.target.value)} />
           </label>
-          <label className="block">
-            <span className="mb-1 block text-sm text-muted">{e.textLabel}</span>
-            <textarea
-              required
-              rows={3}
-              maxLength={500}
-              className={`${input} py-2 leading-snug`}
-              placeholder={e.placeholder}
-              value={text}
-              onChange={(x) => setText(x.target.value)}
-            />
-          </label>
+          <div>
+            <label htmlFor="event-text" className="mb-1 block text-sm text-muted">{e.textLabel}</label>
+            <div className="flex items-start gap-2">
+              <textarea
+                id="event-text"
+                required
+                rows={3}
+                maxLength={500}
+                className={`${input} py-2 leading-snug`}
+                placeholder={e.placeholder}
+                value={text}
+                onChange={(x) => setText(x.target.value)}
+              />
+              <MicButton value={text} onChange={setText} maxLength={500} />
+            </div>
+          </div>
           {status === "error" && <p role="alert" className="text-sm text-notice-ink">{e.saveError}</p>}
           <div className="grid grid-cols-2 gap-2">
             <Button type="button" variant="secondary" onClick={() => setOpen(false)}>

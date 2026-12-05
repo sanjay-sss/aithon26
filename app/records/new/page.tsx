@@ -87,7 +87,7 @@ export default function AddRecord() {
               placeholder={t.records.notePlaceholder}
               onChange={(e) => setNote(e.target.value)}
             />
-            <MicButton value={note} onChange={(v) => setNote(v.slice(0, 300))} />
+            <MicButton value={note} onChange={setNote} maxLength={300} />
           </span>
           <span className="mt-1 block text-sm text-muted">{t.records.noteHelp}</span>
         </label>
