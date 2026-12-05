@@ -7,7 +7,7 @@ import type { Lang } from "./types";
 
 export const en = {
   appName: "Ramesh's Records",
-  nav: { home: "Dashboard", records: "Records", summary: "Visit summary", chat: "Ask" },
+  nav: { home: "Dashboard", records: "Records", summary: "For the doctor", chat: "Ask" },
   lang: { label: "Language", en: "English", ta: "தமிழ்" },
 
   landing: {
@@ -48,8 +48,15 @@ export const en = {
   },
 
   summary: {
-    title: "Visit summary",
-    chooseVisit: "Choose the visit type",
+    title: "For the doctor",
+    intro: "One page for the doctor, built only from Ramesh's checked records. Tap any item to see the paper it came from.",
+    steps: ["Pick the visit", "Check the page", "Share by QR"],
+    chooseVisit: "Which visit is this?",
+    visitHelp: {
+      new_specialist: "A doctor seeing Ramesh for the first time: the full picture, plus questions to ask.",
+      emergency: "Allergies and blood thinners first, so a doctor sees them in seconds.",
+      follow_up: "Current medicines, and the tests and follow-ups asked for at earlier visits.",
+    },
     medicines: "Medicines",
     bloodThinners: "Blood thinners and insulin on record",
     conditions: "Conditions",
@@ -225,7 +232,7 @@ export type Strings = typeof en;
 
 export const ta: Strings = {
   appName: "ரமேஷின் ஆவணங்கள்",
-  nav: { home: "முகப்பு", records: "ஆவணங்கள்", summary: "சந்திப்பு சுருக்கம்", chat: "கேளுங்கள்" },
+  nav: { home: "முகப்பு", records: "ஆவணங்கள்", summary: "மருத்துவருக்கு", chat: "கேளுங்கள்" },
   lang: { label: "மொழி", en: "English", ta: "தமிழ்" },
 
   landing: {
@@ -266,8 +273,15 @@ export const ta: Strings = {
   },
 
   summary: {
-    title: "மருத்துவ சந்திப்பு சுருக்கம்",
-    chooseVisit: "சந்திப்பு வகையைத் தேர்ந்தெடுங்கள்",
+    title: "மருத்துவருக்கான சுருக்கம்",
+    intro: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து மட்டுமே உருவான, மருத்துவருக்கான ஒரு பக்கம். எந்தத் தகவலைத் தொட்டாலும் அது வந்த ஆவணம் தெரியும்.",
+    steps: ["சந்திப்பைத் தேர்வு செய்யுங்கள்", "பக்கத்தைச் சரிபாருங்கள்", "QR மூலம் பகிருங்கள்"],
+    chooseVisit: "இது எந்த வகைச் சந்திப்பு?",
+    visitHelp: {
+      new_specialist: "முதல் முறையாகப் பார்க்கும் மருத்துவருக்கு: முழு விவரமும், கேட்க வேண்டிய கேள்விகளும்.",
+      emergency: "ஒவ்வாமைகளும் இரத்தம் மெலிக்கும் மருந்துகளும் முதலில் — மருத்துவர் சில நொடிகளில் பார்க்கலாம்.",
+      follow_up: "தற்போதைய மருந்துகளும், முந்தைய சந்திப்புகளில் கேட்கப்பட்ட பரிசோதனைகளும் தொடர் சந்திப்புகளும்.",
+    },
     medicines: "மருந்துகள்",
     bloodThinners: "பதிவில் உள்ள இரத்தம் மெலிக்கும் மருந்துகள் மற்றும் இன்சுலின்",
     conditions: "நோய் நிலைகள்",
