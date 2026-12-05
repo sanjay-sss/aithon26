@@ -30,18 +30,21 @@ function pickMimeType(): string {
 const noop = () => () => {};
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
-type Phase = "idle" | "starting" | "recording" | "transcribing";
+export type Phase = "idle" | "starting" | "recording" | "transcribing";
 
 export default function MicButton({
   value,
   onChange,
   maxLength,
   className = "",
+  onPhaseChange,
 }: {
   value: string;
   onChange: (text: string) => void;
   maxLength?: number;
   className?: string;
+  /** Lets the parent show its own "listening" look (e.g. the composer's waveform). */
+  onPhaseChange?: (phase: Phase) => void;
 }) {
   const { t, lang } = useLang();
   const v = t.voice;
@@ -59,6 +62,9 @@ export default function MicButton({
   useEffect(() => {
     latest.current = { value, onChange, lang, maxLength };
   });
+  useEffect(() => {
+    onPhaseChange?.(phase);
+  }, [phase, onPhaseChange]);
 
   function releaseMic() {
     if (timer.current) clearInterval(timer.current);
@@ -178,16 +184,15 @@ export default function MicButton({
         aria-pressed={recording}
         aria-label={label}
         title={label}
-        className={`flex min-h-12 min-w-12 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-semibold tabular-nums focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-wait ${
-          recording
-            ? "border-red-600 bg-red-600 text-white"
-            : "border-line bg-surface text-muted hover:text-ink disabled:opacity-70"
+        className={`relative flex h-11 min-w-11 items-center justify-center gap-2 rounded-full text-sm font-semibold tabular-nums transition-colors active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait ${
+          recording ? "bg-primary px-4 text-white" : "bg-primary-soft text-primary hover:bg-primary hover:text-white disabled:opacity-70"
         }`}
       >
+        {recording && <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-primary/30 motion-reduce:hidden" />}
         {recording ? (
           <>
-            <span className="size-3 rounded-[3px] bg-white" aria-hidden />
-            <span>{fmt(seconds)}</span>
+            <span className="relative size-3 rounded-[3px] bg-white" aria-hidden />
+            <span className="relative">{fmt(seconds)}</span>
           </>
         ) : busy ? (
           <span className="size-5 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden />
@@ -201,24 +206,12 @@ export default function MicButton({
       <span role="status" aria-live="polite" className="sr-only">
         {recording ? v.recording : phase === "transcribing" ? v.transcribing : ""}
       </span>
-      {(recording || phase === "transcribing") && (
-        <span className="pointer-events-none absolute bottom-full right-0 z-10 mb-2 whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-xs text-white shadow-sm">
-          {recording ? (
-            <span className="inline-flex items-center gap-1.5">
-              <span className="size-2 animate-pulse rounded-full bg-red-500 motion-reduce:animate-none" aria-hidden />
-              {v.recording}
-            </span>
-          ) : (
-            v.transcribing
-          )}
-        </span>
-      )}
       {error && phase === "idle" && (
         <button
           type="button"
           role="alert"
           onClick={() => setError(null)}
-          className="absolute bottom-full right-0 z-10 mb-2 w-60 rounded-lg bg-notice px-3 py-2 text-left text-xs text-notice-ink shadow-sm"
+          className="absolute bottom-full right-0 z-10 mb-2 w-60 rounded-xl bg-notice px-3 py-2 text-left text-xs text-notice-ink shadow-lg"
         >
           {error}
         </button>

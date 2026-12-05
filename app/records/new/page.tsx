@@ -6,8 +6,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import RecordReview from "@/components/screens/RecordReview";
 import { Button } from "@/components/ui/Button";
-import MicButton from "@/components/ui/MicButton";
-import { Card, PageTitle } from "@/components/ui/Card";
+import VoiceField from "@/components/ui/VoiceField";
+import { PageTitle } from "@/components/ui/Card";
 import { useLang } from "@/components/ui/lang";
 import { Sparkle } from "@/components/ui/Sparkle";
 import { extractRecord, saveRecord, type ExtractResult, type RecordDraft } from "@/lib/api-client";
@@ -76,22 +76,13 @@ export default function AddRecord() {
         </p>
       )}
 
-      <Card>
-        <label className="block">
-          <span className="mb-1 block text-sm text-muted">{t.records.noteLabel}</span>
-          <span className="flex gap-2">
-            <input
-              className="min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base focus-visible:outline-2 focus-visible:outline-primary"
-              value={note}
-              maxLength={300}
-              placeholder={t.records.notePlaceholder}
-              onChange={(e) => setNote(e.target.value)}
-            />
-            <MicButton value={note} onChange={setNote} maxLength={300} />
-          </span>
-          <span className="mt-1 block text-sm text-muted">{t.records.noteHelp}</span>
+      <div>
+        <label htmlFor="record-note" className="mb-1.5 block text-sm font-medium">
+          {t.records.noteLabel}
         </label>
-      </Card>
+        <VoiceField id="record-note" rows={2} value={note} onChange={(v) => setNote(v.slice(0, 300))} maxLength={300} placeholder={t.records.notePlaceholder} />
+        <p className="mt-1.5 text-sm text-muted">{t.records.noteHelp}</p>
+      </div>
 
       {/* Camera opens the camera straight away on phones (capture); Gallery opens the photo picker. */}
       <input ref={camRef} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} onChange={(e) => onFile(e.target.files?.[0])} />

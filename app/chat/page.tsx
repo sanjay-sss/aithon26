@@ -4,7 +4,6 @@
 // Source chips: record_ids from askChat, looked up in getRecords().
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Button } from "@/components/ui/Button";
 import MicButton from "@/components/ui/MicButton";
 import { PageTitle } from "@/components/ui/Card";
 import { fmtDate } from "@/components/ui/Cited";
@@ -18,6 +17,7 @@ export default function ChatPage() {
   const { t, lang } = useLang();
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
+  const [listening, setListening] = useState(false);
   const [busy, setBusy] = useState(false);
   const [records, setRecords] = useState<Record<string, MedicalRecord>>({});
   const end = useRef<HTMLDivElement>(null);
@@ -126,22 +126,44 @@ export default function ChatPage() {
           e.preventDefault();
           ask(q);
         }}
-        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] mt-4 flex gap-2 bg-page py-3 lg:bottom-0"
+        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] mt-4 bg-page py-3 lg:bottom-0"
       >
-        <label className="flex-1">
-          <span className="sr-only">{t.chat.placeholder}</span>
-          <input
-            value={q}
-            maxLength={1000}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={t.chat.placeholder}
-            className="min-h-12 w-full rounded-xl border border-line bg-surface px-4 text-base focus-visible:outline-2 focus-visible:outline-primary"
-          />
-        </label>
-        <MicButton value={q} onChange={setQ} />
-        <Button disabled={busy || !q.trim()} className="min-h-12">
-          {t.chat.send}
-        </Button>
+        {/* One rounded composer: mic on the left, text in the middle, round send button on the right. */}
+        <div
+          className={`flex items-end gap-2 rounded-[1.75rem] border bg-surface p-1.5 shadow-sm transition-[box-shadow,border-color] focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/15 ${
+            listening ? "border-primary bg-primary-soft" : "border-line"
+          }`}
+        >
+          <MicButton value={q} onChange={setQ} maxLength={1000} onPhaseChange={(p) => setListening(p === "recording")} />
+          <label className="min-w-0 flex-1 self-center">
+            <span className="sr-only">{t.chat.placeholder}</span>
+            <textarea
+              rows={1}
+              value={q}
+              maxLength={1000}
+              onChange={(e) => setQ(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                  e.preventDefault();
+                  ask(q);
+                }
+              }}
+              placeholder={t.chat.placeholder}
+              className="block max-h-32 min-h-6 w-full resize-none bg-transparent py-2 text-base leading-snug [field-sizing:content] placeholder:text-muted/70 focus:outline-none"
+            />
+          </label>
+          <button
+            type="submit"
+            disabled={busy || !q.trim()}
+            aria-label={t.chat.send}
+            title={t.chat.send}
+            className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-white transition-transform active:scale-90 disabled:bg-line disabled:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
       </form>
     </div>
   );

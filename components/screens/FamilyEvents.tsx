@@ -6,15 +6,12 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { FamilyEventList } from "@/components/ui/FamilyEventList";
-import MicButton from "@/components/ui/MicButton";
+import VoiceField from "@/components/ui/VoiceField";
 import { useLang } from "@/components/ui/lang";
 import { addEvent, getEvents } from "@/lib/api-client";
 import type { FamilyEvent } from "@/lib/types";
 
 const todayIST = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(new Date()); // YYYY-MM-DD
-
-const input =
-  "min-h-11 w-full rounded-lg border border-line bg-surface px-3 text-base focus-visible:outline-2 focus-visible:outline-primary";
 
 export default function FamilyEvents() {
   const { t } = useLang();
@@ -76,26 +73,21 @@ export default function FamilyEvents() {
       </div>
 
       {open && (
-        <form onSubmit={save} className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4">
+        <form onSubmit={save} className="flex flex-col gap-4 rounded-3xl border border-line bg-background p-4">
           <label className="block">
-            <span className="mb-1 block text-sm text-muted">{e.dateLabel}</span>
-            <input type="date" required max={todayIST()} className={input} value={date} onChange={(x) => setDate(x.target.value)} />
+            <span className="mb-1.5 block text-sm font-medium">{e.dateLabel}</span>
+            <input
+              type="date"
+              required
+              max={todayIST()}
+              className="min-h-12 w-full rounded-2xl border border-line bg-surface px-4 text-base focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15"
+              value={date}
+              onChange={(x) => setDate(x.target.value)}
+            />
           </label>
           <div>
-            <label htmlFor="event-text" className="mb-1 block text-sm text-muted">{e.textLabel}</label>
-            <div className="flex items-start gap-2">
-              <textarea
-                id="event-text"
-                required
-                rows={3}
-                maxLength={500}
-                className={`${input} py-2 leading-snug`}
-                placeholder={e.placeholder}
-                value={text}
-                onChange={(x) => setText(x.target.value)}
-              />
-              <MicButton value={text} onChange={setText} maxLength={500} />
-            </div>
+            <label htmlFor="event-text" className="mb-1.5 block text-sm font-medium">{e.textLabel}</label>
+            <VoiceField id="event-text" required rows={3} value={text} onChange={setText} maxLength={500} placeholder={e.placeholder} />
           </div>
           {status === "error" && <p role="alert" className="text-sm text-notice-ink">{e.saveError}</p>}
           <div className="grid grid-cols-2 gap-2">

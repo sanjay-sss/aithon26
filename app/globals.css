@@ -72,3 +72,9 @@ body {
 }
 .route-bar { animation: route-bar 1s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .route-bar { animation: none; width: 100%; } }
+
+/* Voice field waveform (components/ui/VoiceField.tsx) */
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
