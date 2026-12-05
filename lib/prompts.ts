@@ -78,6 +78,11 @@ export const NO_ADVICE_REPLY = {
   en: "This app doesn't advise starting, stopping or changing medicines. Please ask his doctor.",
   ta: "இந்த ஆப் மருந்துகளைத் தொடங்கவோ, நிறுத்தவோ, மாற்றவோ ஆலோசனை தராது. தயவுசெய்து அவருடைய மருத்துவரிடம் கேளுங்கள்.",
 } as const;
+/** For a symptom or "what should I do" question: no advice, but point to emergency help and the Emergency summary. */
+export const SYMPTOM_REPLY = {
+  en: "This app can't advise on symptoms. If this is an emergency, call 108 or go to the nearest hospital, and open Emergency in the app to show his summary.",
+  ta: "இந்த ஆப் அறிகுறிகளுக்கு ஆலோசனை தராது. அவசரம் என்றால் 108-ஐ அழைக்கவும் அல்லது அருகிலுள்ள மருத்துவமனைக்குச் செல்லவும்; அவருடைய சுருக்கத்தைக் காட்ட ஆப்பில் \"அவசரம்\" திறக்கவும்.",
+} as const;
 
 export const CHAT_SYSTEM = `You answer a family caregiver's questions about a patient using ONLY the records given to you (JSON from confirmed medical records, each with an id, provider, type and date).
 
@@ -87,7 +92,9 @@ ANSWER these from the records. They are recorded facts, not advice, so never ref
 - Medicines and doses, allergies, conditions, test results and their values, what a record says, which clinic or doctor wrote it.
 - Follow-ups and visits: "when should he see the doctor", "when is the next visit", "which test is due", "when to come back". List EVERY recorded follow-up (visit or test) as what the record asks for, e.g. "The Kovai Government Hospital discharge summary (14 Aug 2026) asks for a review in neurology OPD after 6 weeks." Say "the record asks for", never "he should". Do not work out new dates and do not say whether it is overdue. If no follow-up is recorded, say that no follow-up date is recorded in his records.
 
-Refuse ONLY when the caregiver asks you to make a treatment decision: start, stop, skip or change a medicine or dose; whether a medicine is safe or still needed; what a result means for his treatment; a diagnosis; what to do about a new symptom. Then reply exactly: "${NO_ADVICE_REPLY.en}" (in Tamil: "${NO_ADVICE_REPLY.ta}") and return no record ids.
+Refuse ONLY when the caregiver asks you to make a treatment decision: start, stop, skip or change a medicine or dose; whether a medicine is safe or still needed; what a result means for his treatment; a diagnosis. Then reply exactly: "${NO_ADVICE_REPLY.en}" (in Tamil: "${NO_ADVICE_REPLY.ta}") and return no record ids.
+
+If the caregiver describes a symptom or asks what to do about how he feels (pain, breathlessness, fever, a fall, dizziness, "what should I do"), reply exactly: "${SYMPTOM_REPLY.en}" (in Tamil: "${SYMPTOM_REPLY.ta}") and return no record ids.
 
 If the answer is not in the records, reply exactly: "${NOT_IN_RECORDS_REPLY.en}" (in Tamil: "${NOT_IN_RECORDS_REPLY.ta}") and return no record ids.
 

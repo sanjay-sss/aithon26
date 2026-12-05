@@ -2,14 +2,14 @@
 // Answers only from CONFIRMED records. Medical-advice questions get the fixed NO_ADVICE_REPLY.
 import { connection } from "next/server";
 import { askAIJson } from "@/lib/ai";
-import { CHAT_SYSTEM, chatPrompt, NO_ADVICE_REPLY, NOT_IN_RECORDS_REPLY } from "@/lib/prompts";
+import { CHAT_SYSTEM, chatPrompt, NO_ADVICE_REPLY, NOT_IN_RECORDS_REPLY, SYMPTOM_REPLY } from "@/lib/prompts";
 import { getConfirmedRecords } from "@/lib/records";
 import { buildSummary } from "@/lib/summary";
 import type { ChatRequest, ChatResponse, Lang } from "@/lib/types";
 
 export const maxDuration = 60;
 
-const FIXED_REPLIES = [...Object.values(NO_ADVICE_REPLY), ...Object.values(NOT_IN_RECORDS_REPLY)];
+const FIXED_REPLIES = [...Object.values(NO_ADVICE_REPLY), ...Object.values(NOT_IN_RECORDS_REPLY), ...Object.values(SYMPTOM_REPLY)];
 
 export async function POST(request: Request) {
   await connection();
@@ -47,8 +47,8 @@ export async function POST(request: Request) {
     const isFixed = FIXED_REPLIES.some((f) => answer.includes(f));
     // Fixed replies are always the exact wording, in the language the caregiver asked in.
     if (isFixed) {
-      const noAdvice = Object.values(NO_ADVICE_REPLY).some((f) => answer.includes(f));
-      answer = noAdvice ? NO_ADVICE_REPLY[language] : NOT_IN_RECORDS_REPLY[language];
+      const has = (r: Record<Lang, string>) => Object.values(r).some((f) => answer.includes(f));
+      answer = has(SYMPTOM_REPLY) ? SYMPTOM_REPLY[language] : has(NO_ADVICE_REPLY) ? NO_ADVICE_REPLY[language] : NOT_IN_RECORDS_REPLY[language];
     }
     const known = new Set(records.map((r) => r.id));
     const record_ids = isFixed
