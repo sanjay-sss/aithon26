@@ -92,10 +92,11 @@ export type SummaryAllergy = Omit<Allergy, "source_text"> & Source;
 export type SummaryTest = Omit<Test, "source_text"> & Source;
 export type SummaryFollowUp = Omit<FollowUp, "source_text"> & Source;
 
+/** message = the recorded fact; question = the same gap as a question for the caregiver to ask the doctor (never advice). */
 export type Gap =
-  | { kind: "dose_mismatch"; medicine: string; prescribed: SummaryMedicine; later: SummaryMedicine; message: string } // medicine = generic
-  | { kind: "missing_follow_up_test"; follow_up: SummaryFollowUp; message: string }
-  | { kind: "no_allergy_recorded"; message: string };
+  | { kind: "dose_mismatch"; medicine: string; prescribed: SummaryMedicine; later: SummaryMedicine; message: string; question: string } // medicine = generic
+  | { kind: "missing_follow_up_test"; follow_up: SummaryFollowUp; message: string; question: string }
+  | { kind: "no_allergy_recorded"; message: string; question: string };
 
 export type NotYetChecked = { record_id: string; provider: string; record_date: string | null; type: RecordType };
 
