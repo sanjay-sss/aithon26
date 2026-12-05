@@ -185,7 +185,7 @@ export const en = {
   chatUi: {
     thinking: "Looking in the records…",
     error: "Could not get an answer. Please try again.",
-    suggestions: ["What tablets does Appa take?", "Does he have any allergies?", "What was his last HbA1c?"],
+    suggestions: ["What tablets does Appa take?", "Does he have any allergies?", "Should he stop the statin?"],
     empty: "Ask a question about Ramesh's checked records.",
   },
 
@@ -394,7 +394,7 @@ export const ta: Strings = {
   chatUi: {
     thinking: "ஆவணங்களில் தேடுகிறது…",
     error: "பதிலைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
-    suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "அவரது கடைசி HbA1c எவ்வளவு?"],
+    suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "ஸ்டேடினை நிறுத்தலாமா?"],
     empty: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களைப் பற்றி கேள்வி கேளுங்கள்.",
   },
 
