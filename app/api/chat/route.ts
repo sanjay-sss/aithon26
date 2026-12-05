@@ -4,6 +4,7 @@ import { connection } from "next/server";
 import { askAIJson } from "@/lib/ai";
 import { CHAT_SYSTEM, chatPrompt, NO_ADVICE_REPLY, NOT_IN_RECORDS_REPLY } from "@/lib/prompts";
 import { getConfirmedRecords } from "@/lib/records";
+import { buildSummary } from "@/lib/summary";
 import type { ChatRequest, ChatResponse, Lang } from "@/lib/types";
 
 export const maxDuration = 60;
@@ -33,7 +34,14 @@ export async function POST(request: Request) {
     const recordsJson = JSON.stringify(
       records.map((r) => ({ id: r.id, provider: r.provider, type: r.type, record_date: r.record_date, extracted: r.extracted })),
     );
-    const out = await askAIJson<Partial<ChatResponse>>(chatPrompt(question, language, recordsJson), CHAT_SYSTEM);
+    // Current medicines come from the summary rules (code), so chat and summary always list the same ones.
+    const currentMedicinesJson = JSON.stringify(
+      buildSummary(records, "new_specialist").medicines.map((m) => ({
+        generic: m.generic, name_as_written: m.name, dose: m.dose, frequency: m.frequency,
+        provider: m.provider, record_date: m.record_date, record_id: m.record_id,
+      })),
+    );
+    const out = await askAIJson<Partial<ChatResponse>>(chatPrompt(question, language, recordsJson, currentMedicinesJson), CHAT_SYSTEM);
 
     let answer = typeof out.answer === "string" && out.answer.trim() ? out.answer.trim() : NOT_IN_RECORDS_REPLY[language];
     const isFixed = FIXED_REPLIES.some((f) => answer.includes(f));

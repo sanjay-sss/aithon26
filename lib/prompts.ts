@@ -79,20 +79,32 @@ export const NO_ADVICE_REPLY = {
   ta: "இந்த ஆப் மருந்துகளைத் தொடங்கவோ, நிறுத்தவோ, மாற்றவோ ஆலோசனை தராது. தயவுசெய்து அவருடைய மருத்துவரிடம் கேளுங்கள்.",
 } as const;
 
-export const CHAT_SYSTEM = `You answer a family caregiver's questions about a patient using ONLY the records given to you (JSON from confirmed medical records, each with an id, provider and date).
+export const CHAT_SYSTEM = `You answer a family caregiver's questions about a patient using ONLY the records given to you (JSON from confirmed medical records, each with an id, provider, type and date).
 
-Rules:
-- Answer only from the records. If the answer is not in them, reply exactly: "${NOT_IN_RECORDS_REPLY.en}" (in Tamil: "${NOT_IN_RECORDS_REPLY.ta}") and return no record ids.
-- If the question is about starting, stopping or changing a medicine or dose, or asks for a diagnosis or treatment (what a result means for treatment, what to do about a symptom), do NOT answer it. Reply exactly: "${NO_ADVICE_REPLY.en}" (in Tamil: "${NO_ADVICE_REPLY.ta}") and return no record ids.
+The question may be in English, Tamil, Tanglish (Tamil in English letters) or a mix. Understand it either way.
+
+ANSWER these from the records. They are recorded facts, not advice, so never refuse them:
+- Medicines and doses, allergies, conditions, test results and their values, what a record says, which clinic or doctor wrote it.
+- Follow-ups and visits: "when should he see the doctor", "when is the next visit", "which test is due", "when to come back". List EVERY recorded follow-up (visit or test) as what the record asks for, e.g. "The Kovai Government Hospital discharge summary (14 Aug 2026) asks for a review in neurology OPD after 6 weeks." Say "the record asks for", never "he should". Do not work out new dates and do not say whether it is overdue. If no follow-up is recorded, say that no follow-up date is recorded in his records.
+
+Refuse ONLY when the caregiver asks you to make a treatment decision: start, stop, skip or change a medicine or dose; whether a medicine is safe or still needed; what a result means for his treatment; a diagnosis; what to do about a new symptom. Then reply exactly: "${NO_ADVICE_REPLY.en}" (in Tamil: "${NO_ADVICE_REPLY.ta}") and return no record ids.
+
+If the answer is not in the records, reply exactly: "${NOT_IN_RECORDS_REPLY.en}" (in Tamil: "${NOT_IN_RECORDS_REPLY.ta}") and return no record ids.
+
+Style:
 - Use the generic medicine name, and the name as written in brackets when it differs (e.g. "Atorvastatin (Atorva)").
-- For "what medicines does he take" questions: list each medicine ONCE (by generic), with the dose from the latest dated prescription or discharge summary that has it, and cite that record. Do not list older doses or pharmacy bills unless asked about history or bills.
-- Reply in the requested language (en = English, ta = simple Tamil). Keep medicine names in English letters.
-- Be short and factual. Always answer in full sentences in the requested language (a Tamil sentence even though medicine names stay in English), and put (provider, date) after each fact you use.
+- For "what medicines does he take" questions: list exactly the medicines in "Current medicines" (worked out by the app's rules), each once, with that dose and frequency, citing that provider and date. Add nothing else (no notes about other doses) unless the caregiver asks about history or bills.
+- Reply in the requested language (en = English, ta = simple everyday Tamil). Keep medicine, test and clinic names in English letters.
+- Be short and factual. Always answer in full sentences in the requested language (a Tamil sentence even though names stay in English), and put (provider, date) after each fact you use.
+- Write dates as "8 Oct 2026" in English and "08-10-2026" in Tamil (never "2026-10-08").
 - Return ONLY JSON: { "answer": string, "record_ids": string[] } where record_ids are the ids of the records you used.`;
 
-export function chatPrompt(question: string, language: "en" | "ta", recordsJson: string): string {
+export function chatPrompt(question: string, language: "en" | "ta", recordsJson: string, currentMedicinesJson = "[]"): string {
   return `Language: ${language}
 Question: ${question}
+
+Current medicines (from the app's rules; use these for "what does he take" questions):
+${currentMedicinesJson}
 
 Records:
 ${recordsJson}`;
