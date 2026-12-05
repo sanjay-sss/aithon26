@@ -46,50 +46,59 @@ export default function Dashboard() {
   return (
     <div data-wide className="flex flex-col gap-6">
       {/* Who */}
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm text-muted">
-            {d.overview} · {t.landing.caregiver}: {CAREGIVER.name}
-          </p>
-          <h1 className="mt-0.5 text-3xl font-semibold tracking-tight">
-            {PATIENT.name}, {PATIENT.age}
-          </h1>
-          <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-            <span>{t.landing.bloodGroup} <b className="font-medium text-ink">{PATIENT.blood_group}</b></span>
-            <span>{t.landing.emergencyContact}: <b className="font-medium text-ink">{PATIENT.emergency_contact.name}</b> <span className="font-mono">{PATIENT.emergency_contact.phone}</span></span>
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <ButtonLink href="/records/new" variant="secondary">{t.home.addRecord}</ButtonLink>
-          <ButtonLink href="/visit" variant="secondary">{t.home.prepare}</ButtonLink>
+      <header>
+        <p className="text-sm text-muted">
+          {d.overview} · {t.landing.caregiver}: {CAREGIVER.name}
+        </p>
+        <h1 className="mt-0.5 text-[28px] font-semibold leading-tight tracking-tight sm:text-3xl">
+          {PATIENT.name}, {PATIENT.age}
+        </h1>
+        <div className="mt-2 flex flex-wrap gap-2 text-sm">
+          <span className="rounded-full bg-surface px-3 py-1 ring-1 ring-line">
+            {t.landing.bloodGroup} <b className="font-semibold">{PATIENT.blood_group}</b>
+          </span>
+          <a href={`tel:${PATIENT.emergency_contact.phone.replace(/\s/g, "")}`} className="rounded-full bg-surface px-3 py-1 ring-1 ring-line hover:bg-primary-soft">
+            {PATIENT.emergency_contact.name} · <span className="tabular-nums">{PATIENT.emergency_contact.phone}</span>
+          </a>
         </div>
       </header>
 
       {/* One tap */}
       <Link
         href="/visit?type=emergency"
-        className="flex flex-col gap-1 rounded-2xl bg-primary p-5 text-white shadow-sm transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        className="group relative overflow-hidden rounded-3xl bg-primary p-5 text-white shadow-lg shadow-primary/20 transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:p-6"
       >
-        <span>
-          <span className="block text-2xl font-semibold">{t.home.emergency}</span>
-          <span className="mt-1 block max-w-xl text-sm leading-relaxed text-white/90">{t.home.emergencySub}</span>
-        </span>
-        <span className="mt-3 inline-flex min-h-11 w-fit items-center rounded-lg bg-white px-5 text-sm font-semibold text-primary sm:mt-0">
-          {t.summary.share}
+        <span aria-hidden className="absolute -right-10 -top-10 size-40 rounded-full bg-white/10" />
+        <span aria-hidden className="absolute -bottom-16 right-10 size-32 rounded-full bg-white/5" />
+        <span className="relative flex items-center justify-between gap-4">
+          <span>
+            <span className="block text-2xl font-semibold tracking-tight">{t.home.emergency}</span>
+            <span className="mt-1 block max-w-xl text-sm leading-relaxed text-white/85">{t.home.emergencySub}</span>
+          </span>
+          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-primary transition-transform group-hover:translate-x-0.5">
+            <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
         </span>
       </Link>
 
+      <div className="grid grid-cols-2 gap-3">
+        <ButtonLink href="/visit" variant="secondary" className="min-h-12">{t.home.prepare}</ButtonLink>
+        <ButtonLink href="/records/new" variant="secondary" className="min-h-12">{t.home.addRecord}</ButtonLink>
+      </div>
+
       {data?.error && <p className="rounded-xl bg-notice p-4 text-sm text-notice-ink">{t.summary.loadError}</p>}
 
-      {/* At a glance */}
-      <section aria-label={d.overview} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile href="/records" label={d.recordsTile} value={ready ? String(records.length) : "–"} sub={ready ? d.recordsSub(confirmed, unchecked) : undefined} />
-        <Tile href="/visit" label={d.medicinesTile} value={ready ? String(s!.medicines.length) : "–"} sub={ready ? d.medicinesSub(thinners.length) : undefined} />
-        <Tile href="/visit" label={d.gapsTile} value={ready ? String(s!.gaps.length) : "–"} sub={d.gapsSub} />
-        <Tile
+      {/* At a glance: plain rows, not score tiles (the spec forbids scores). */}
+      <section aria-label={d.overview} className="divide-y divide-line overflow-hidden rounded-2xl border border-line bg-surface lg:grid lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+        <Glance href="/records" label={d.recordsTile} value={ready ? String(records.length) : "–"} sub={ready ? d.recordsSub(confirmed, unchecked) : undefined} />
+        <Glance href="/visit" label={d.medicinesTile} value={ready ? String(s!.medicines.length) : "–"} sub={ready ? d.medicinesSub(thinners.length) : undefined} />
+        <Glance href="/visit" label={d.gapsTile} value={ready ? String(s!.gaps.length) : "–"} sub={d.gapsSub} />
+        <Glance
           href="/visit?type=emergency"
           label={d.allergiesTile}
-          value={ready ? (s!.allergies.length ? String(s!.allergies.length) : d.allergiesNone) : "–"}
+          value={ready ? (s!.allergies.length ? s!.allergies.map((a) => a.name).join(", ") : d.allergiesNone) : "–"}
           sub={d.allergiesSub}
         />
       </section>
@@ -138,20 +147,10 @@ export default function Dashboard() {
                       <p className="text-sm text-muted">{r.provider} · {fmtDate(r.record_date)}</p>
                       {r.status !== "confirmed" && <div className="mt-1"><Badge tone="unchecked">{t.records.aiRead}</Badge></div>}
                     </div>
-                    <Stamp provider={r.provider} date={r.record_date} />
                   </div>
                 </li>
               ))}
             </ol>
-          </Panel>
-
-          {/* Actions */}
-          <Panel title={d.actions}>
-            <div className="grid gap-2">
-              <ButtonLink href="/records/new">{t.home.addRecord}</ButtonLink>
-              <ButtonLink href="/chat" variant="secondary">{t.home.ask}</ButtonLink>
-              <ButtonLink href="/share" variant="secondary">{t.summary.share}</ButtonLink>
-            </div>
           </Panel>
         </div>
       </div>
@@ -161,12 +160,19 @@ export default function Dashboard() {
   );
 }
 
-function Tile({ href, label, value, sub }: { href: string; label: string; value: string; sub?: string }) {
+function Glance({ href, label, value, sub }: { href: string; label: string; value: string; sub?: string }) {
   return (
-    <Link href={href} className="rounded-2xl border border-line bg-surface p-4 hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-      <span className="block text-sm text-muted">{label}</span>
-      <span className="mt-1 block text-3xl font-semibold tracking-tight text-primary">{value}</span>
-      {sub && <span className="mt-1 block text-xs leading-snug text-muted">{sub}</span>}
+    <Link href={href} className="flex min-h-14 items-center justify-between gap-3 px-4 py-3 hover:bg-primary-soft focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary">
+      <span className="min-w-0">
+        <span className="block font-medium">{label}</span>
+        {sub && <span className="block text-xs leading-snug text-muted">{sub}</span>}
+      </span>
+      <span className="flex shrink-0 items-center gap-1.5">
+        <span className="max-w-[9rem] truncate text-right font-semibold text-primary">{value}</span>
+        <svg aria-hidden viewBox="0 0 24 24" className="size-4 text-muted" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </span>
     </Link>
   );
 }
@@ -195,8 +201,8 @@ function MedGroup({ label, items }: { label?: string; items: Summary["medicines"
           <li key={i} className="flex items-center justify-between gap-3 py-2.5">
             <div className="min-w-0">
               <p className="font-medium">
-                {m.generic} <span className="font-mono text-sm">{m.dose}</span>
-                {m.frequency && <span className="font-mono text-sm text-muted"> · {m.frequency}</span>}
+                {m.generic} <span className="tabular-nums">{m.dose}</span>
+                {m.frequency && <span className="text-sm font-normal tabular-nums text-muted"> · {m.frequency}</span>}
               </p>
               {m.name.trim().toLowerCase() !== m.generic.trim().toLowerCase() && <p className="text-sm text-muted">{m.name}</p>}
             </div>

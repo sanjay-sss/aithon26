@@ -97,9 +97,15 @@ export default function AddRecord() {
       <button
         type="button"
         onClick={() => fileRef.current?.click()}
-        className="grid min-h-48 place-items-center rounded-2xl border-2 border-dashed border-line bg-surface p-5 text-center hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="grid min-h-52 place-items-center rounded-2xl border-2 border-dashed border-primary/30 bg-surface p-5 text-center hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span>
+        <span className="flex flex-col items-center">
+          <span aria-hidden className="mb-3 grid size-14 place-items-center rounded-full bg-primary-soft text-primary">
+            <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+          </span>
           <span className="block text-lg font-semibold">{t.add.takePhoto}</span>
           <span className="block text-sm text-muted">{t.add.demoHint}</span>
         </span>

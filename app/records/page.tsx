@@ -9,10 +9,18 @@ import { ButtonLink, Button } from "@/components/ui/Button";
 import { Card, PageTitle } from "@/components/ui/Card";
 import { Cited, fmtDate } from "@/components/ui/Cited";
 import { useLang } from "@/components/ui/lang";
-import { Stamp } from "@/components/ui/Stamp";
 import { getRecords } from "@/lib/api-client";
 import { CAREGIVER } from "@/lib/patient";
 import type { MedicalRecord } from "@/lib/types";
+
+// One simple outline icon per record type (no colour coding: type is not severity).
+const TYPE_ICON: Record<MedicalRecord["type"], string> = {
+  discharge_summary: "M4 21V8l8-5 8 5v13H4z M12 10v6 M9 13h6",
+  prescription: "M6 3h9l4 4v14H6z M14 3v5h5 M9 13h6 M9 17h4",
+  lab_report: "M9 3h6 M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3 M7 15h10",
+  pharmacy_bill: "M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6",
+  other: "M6 3h9l4 4v14H6z M14 3v5h5",
+};
 
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; records: MedicalRecord[] };
 
@@ -93,32 +101,38 @@ function RecordCard({ r }: { r: MedicalRecord }) {
   const src = (source_text: string) => ({ provider: r.provider, record_date: r.record_date, source_text });
 
   return (
-    <Card>
-      <div className="flex items-start gap-3">
-        <Stamp provider={r.provider} date={r.record_date} />
+    <Card className="p-0! sm:p-0!">
+      <div className="flex items-center gap-3 p-4">
+        <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-xl ${ok ? "bg-primary-soft text-primary" : "bg-notice text-stamp"}`}>
+          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+            <path d={TYPE_ICON[r.type]} />
+          </svg>
+        </span>
         <div className="min-w-0 flex-1">
-          <h2 className="font-semibold">{t.recordTypes[r.type]}</h2>
-          <p className="text-sm text-muted">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="truncate font-semibold">{t.recordTypes[r.type]}</h2>
+            <Badge tone={ok ? "confirmed" : "unchecked"}>{ok ? t.records.confirmed : t.records.aiRead}</Badge>
+          </div>
+          <p className="truncate text-sm text-muted">
             {r.provider} · {fmtDate(r.record_date)}
           </p>
         </div>
-        <Badge tone={ok ? "confirmed" : "unchecked"}>{ok ? t.records.confirmed : t.records.aiRead}</Badge>
       </div>
 
       {r.caregiver_note && (
-        <p className="mt-2 text-sm text-muted">
+        <p className="-mt-2 px-4 pb-3 text-sm text-muted">
           {t.records.addedBy(CAREGIVER.name.split(" ")[0])}: {r.caregiver_note}
         </p>
       )}
-      {!ok && <p className="mt-2 text-sm text-muted">{t.recordsUi.needsReview}</p>}
+      {!ok && <p className="-mt-2 px-4 pb-3 text-sm text-muted">{t.recordsUi.needsReview}</p>}
 
       {facts > 0 && (
-        <details className="group mt-3 border-t border-line pt-2">
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-medium text-primary marker:hidden">
+        <details className="group border-t border-line px-4">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-medium text-primary marker:hidden [&::-webkit-details-marker]:hidden">
             <span>{t.recordsUi.facts(facts)}</span>
             <span aria-hidden className="text-muted transition-transform group-open:rotate-180">⌄</span>
           </summary>
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1 pb-2">
             {x.medicines.map((m, i) => (
               <Cited key={`m${i}`} source={src(m.source_text)} label={`${m.generic ?? m.name} ${m.dose}`.trim()} sub={m.generic && m.generic.toLowerCase() !== m.name.toLowerCase() ? `${t.recordsUi.asWritten}: ${m.name}` : undefined} showLabel={t.summary.source} hideLabel={t.summary.source} />
             ))}

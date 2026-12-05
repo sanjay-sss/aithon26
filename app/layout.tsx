@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Tamil } from "next/font/google";
+import BottomNav from "@/components/ui/BottomNav";
 import Sidebar from "@/components/ui/Sidebar";
 import SiteHeader from "@/components/ui/SiteHeader";
 import "./globals.css";
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover", // lets the bottom tab bar respect the iPhone home indicator
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -32,9 +35,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteHeader />
           </Suspense>
           {/* A page can ask for the wide layout (dashboard) by rendering an element with data-wide. */}
-          <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6 has-[[data-wide]]:max-w-6xl lg:px-8 lg:py-8">
+          {/* Bottom padding clears the phone tab bar (--nav-h is 0 on desktop). */}
+          <main className="mx-auto w-full max-w-3xl flex-1 px-4 pt-5 pb-[calc(var(--nav-h)+2rem)] has-[[data-wide]]:max-w-6xl lg:px-8 lg:py-8">
             {children}
           </main>
+          <Suspense fallback={null}>
+            <BottomNav />
+          </Suspense>
         </div>
       </body>
     </html>

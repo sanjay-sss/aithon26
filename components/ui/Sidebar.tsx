@@ -4,20 +4,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageSwitch from "./LanguageSwitch";
 import { useLang } from "./lang";
+import { hasAppChrome, ICONS, isActive } from "./nav";
 
-// Desktop navigation (lg and up). Phones use the top tab bar in SiteHeader.
-// Hidden on the doctor view (/d/...) and the mockup.
-const ICONS = {
-  home: "M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z",
-  records: "M6 3h9l4 4v14H6z M14 3v5h5",
-  visit: "M4 6h16M4 12h16M4 18h10",
-  chat: "M4 5h16v11H9l-5 4z",
-} as const;
+// Desktop navigation (lg and up). Phones use SiteHeader + BottomNav.
+// Hidden on the doctor view, the mockup and the marketing / sign-in pages (see nav.ts).
 
 export default function Sidebar() {
   const pathname = usePathname();
   const { t } = useLang();
-  if (pathname.startsWith("/d/") || pathname.startsWith("/mockup")) return null;
+  if (!hasAppChrome(pathname)) return null;
 
   const items = [
     { href: "/", label: t.nav.home, icon: ICONS.home },
@@ -44,7 +39,7 @@ export default function Sidebar() {
 
       <nav aria-label="Main" className="mt-6 flex flex-col gap-1">
         {items.map((it) => {
-          const active = it.href === "/" ? pathname === "/" : pathname === it.href || pathname.startsWith(`${it.href}/`);
+          const active = isActive(pathname, it.href);
           return (
             <Link
               key={it.href}

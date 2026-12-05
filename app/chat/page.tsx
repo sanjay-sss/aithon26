@@ -53,7 +53,7 @@ export default function ChatPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100dvh-10rem)] flex-col">
+    <div className="flex min-h-[calc(100dvh-var(--nav-h)-7rem)] flex-col">
       <PageTitle>{t.chat.title}</PageTitle>
 
       <p className="mb-4 rounded-lg bg-notice px-3 py-2 text-sm leading-relaxed text-notice-ink">{t.chat.permanentLine}</p>
@@ -120,7 +120,7 @@ export default function ChatPage() {
           e.preventDefault();
           ask(q);
         }}
-        className="sticky bottom-0 mt-4 flex gap-2 bg-background py-3"
+        className="sticky bottom-[var(--nav-h)] mt-4 flex gap-2 bg-background pb-3 pt-3"
       >
         <label className="flex-1">
           <span className="sr-only">{t.chat.placeholder}</span>

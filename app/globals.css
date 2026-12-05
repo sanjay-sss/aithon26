@@ -15,6 +15,14 @@
   --stamp: #6a3fa0;
   --ok: #2c7a5a;
   --ok-soft: #e4f2ec;
+  /* Height of the phone bottom tab bar; sticky buttons sit just above it. 0 on desktop (sidebar instead). */
+  --nav-h: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@media (width >= 64rem) {
+  :root {
+    --nav-h: 0px;
+  }
 }
 
 @theme inline {
