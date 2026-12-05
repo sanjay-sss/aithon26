@@ -1,9 +1,20 @@
 import { fmtDate } from "./Cited";
 
-const ABBR: Record<string, string> = { Government: "Govt", Hospital: "Hosp", Diagnostics: "Diag", Laboratory: "Lab" };
+const ABBR: Record<string, string> = {
+  Government: "Govt",
+  Hospital: "Hosp",
+  Hospitals: "Hosp",
+  Diagnostics: "Diag",
+  Laboratory: "Lab",
+  Pharmacy: "Pharm",
+};
+/** Names people know by their initials. */
+const KNOWN: Record<string, string> = { "sri ramakrishna hospital": "Ramakrishna" };
 
-/** "Kovai Government Hospital" -> "Kovai Govt"; "Local clinic, Peelamedu" -> "Local clinic". Fits the stamp without "…". */
+/** "KMCH Hospital" -> "KMCH Hosp"; "Sri Ramakrishna Hospital" -> "Ramakrishna"; "Local clinic, Peelamedu" -> "Local clinic". */
 export function shortProvider(provider: string) {
+  const known = KNOWN[provider.trim().toLowerCase()];
+  if (known) return known;
   return provider
     .replace(/,.*$/, "")
     .split(/\s+/)

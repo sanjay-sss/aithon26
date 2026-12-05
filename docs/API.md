@@ -33,7 +33,7 @@ All records, newest `record_date` first.
 ```ts
 type MedicalRecord = {
   id: string;
-  provider: string;            // "Sri Ranga Neuro Clinic"
+  provider: string;            // "KMCH Hospital"
   type: RecordType;            // "discharge_summary" | "prescription" | "lab_report" | "pharmacy_bill" | "other"
   record_date: string | null;  // "2026-10-08"
   language: "en" | "ta";
@@ -124,7 +124,7 @@ Working example: `app/share/page.tsx`.
 ## `askChat(question, language): Promise<ChatResponse>`
 
 ```ts
-{ answer: "Appa takes Clopidogrel 75 mg in the morning (Sri Ranga Neuro Clinic, 8 Oct 2026)…", record_ids: ["0000…0003"] }
+{ answer: "Appa takes Clopidogrel 75 mg in the morning (KMCH Hospital, 8 Oct 2026)…", record_ids: ["0000…0003"] }
 ```
 
 - The answer is in the requested language, with (provider, date) after each fact.
@@ -140,7 +140,7 @@ Working example: `app/share/page.tsx`.
   generic: "Atorvastatin",
   about: { text: "A medicine that lowers cholesterol (fats) in the blood…", source: "General information, simplified from MedlinePlus…" } | null,
   current: { name_as_written, dose: "80 mg", frequency: "0-0-1", how_to_take: "1 at night (once a day)", provider, record_date, source_text } | null,
-  attention: { message: "Atorvastatin: 80 mg on the Sri Ranga… 40 mg on the bill… The doses differ.", question } | null,
+  attention: { message: "Atorvastatin: 80 mg on the KMCH… 40 mg on the bill… The doses differ.", question } | null,
   history: [ // oldest first
     { record_id, provider, record_date, record_type, type_label: "prescription", name_as_written, dose, frequency,
       how_to_take: "1 at night (once a day) · at bedtime" | null, change: "Dose changed: 40 mg → 80 mg", source_text }

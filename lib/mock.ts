@@ -7,7 +7,7 @@ const t = (d: string) => `${d}T09:00:00+05:30`;
 export const MOCK_RECORDS: MedicalRecord[] = [
   {
     id: "00000000-0000-0000-0000-000000000001",
-    provider: "Kovai Government Hospital",
+    provider: "Sri Ramakrishna Hospital",
     type: "discharge_summary",
     record_date: "2026-08-14",
     photo_path: null,
@@ -35,7 +35,7 @@ export const MOCK_RECORDS: MedicalRecord[] = [
   },
   {
     id: "00000000-0000-0000-0000-000000000002",
-    provider: "Annai Diagnostics",
+    provider: "PSG Hospitals",
     type: "lab_report",
     record_date: "2026-09-10",
     photo_path: null,
@@ -56,7 +56,7 @@ export const MOCK_RECORDS: MedicalRecord[] = [
   },
   {
     id: "00000000-0000-0000-0000-000000000003",
-    provider: "Sri Ranga Neuro Clinic",
+    provider: "KMCH Hospital",
     type: "prescription",
     record_date: "2026-10-08",
     photo_path: null,
@@ -78,7 +78,7 @@ export const MOCK_RECORDS: MedicalRecord[] = [
   },
   {
     id: "00000000-0000-0000-0000-000000000004",
-    provider: "Kovai Diabetes Care",
+    provider: "GKNM Hospital",
     type: "prescription",
     record_date: "2026-11-03",
     photo_path: null,
@@ -98,7 +98,7 @@ export const MOCK_RECORDS: MedicalRecord[] = [
   },
   {
     id: "00000000-0000-0000-0000-000000000005",
-    provider: "Sri Murugan Medicals",
+    provider: "Apollo Pharmacy",
     type: "pharmacy_bill",
     record_date: "2026-11-20",
     photo_path: null,
@@ -176,14 +176,14 @@ export const MOCK_SUMMARY: Summary = {
       medicine: "Atorvastatin",
       prescribed: { name: "Atorvastatin", generic: "Atorvastatin", dose: "80 mg", frequency: "0-0-1", high_attention: false, ...src(2, "Atorvastatin 80 mg 0-0-1") },
       later: { name: "Atorva", generic: "Atorvastatin", dose: "40 mg", frequency: "", high_attention: false, ...src(4, "ATORVA 40 x30") },
-      message: "Atorvastatin: 80 mg on the Sri Ranga Neuro Clinic prescription (08 Oct 2026); 40 mg (Atorva 40) on the Sri Murugan Medicals bill (20 Nov 2026). The doses differ.",
-      question: "The Sri Ranga Neuro Clinic prescription (08 Oct 2026) says Atorvastatin 80 mg, but the Sri Murugan Medicals bill (20 Nov 2026) shows Atorva 40 mg. Which dose should he take?",
+      message: "Atorvastatin: 80 mg on the KMCH Hospital prescription (08 Oct 2026); 40 mg (Atorva 40) on the Apollo Pharmacy bill (20 Nov 2026). The doses differ.",
+      question: "The KMCH Hospital prescription (08 Oct 2026) says Atorvastatin 80 mg, but the Apollo Pharmacy bill (20 Nov 2026) shows Atorva 40 mg. Which dose should he take?",
     },
     {
       kind: "missing_follow_up_test",
       follow_up: { kind: "test", test_name: "Lipid profile", text: "Repeat lipid profile after 6 weeks", ...src(2, "Repeat lipid profile after 6 wks") },
-      message: "Follow-up \"Repeat lipid profile after 6 weeks\" (Sri Ranga Neuro Clinic, 08 Oct 2026): no lipid profile report after that date is in the records.",
-      question: "Sri Ranga Neuro Clinic (08 Oct 2026) asked for \"Repeat lipid profile after 6 weeks\". That test isn't in the records. Should it be done now?",
+      message: "Follow-up \"Repeat lipid profile after 6 weeks\" (KMCH Hospital, 08 Oct 2026): no lipid profile report after that date is in the records.",
+      question: "KMCH Hospital (08 Oct 2026) asked for \"Repeat lipid profile after 6 weeks\". That test isn't in the records. Should it be done now?",
     },
     { kind: "no_allergy_recorded", message: "No allergy is recorded in any checked record.", question: "No allergy is recorded in any of his records. Does he have any allergy we should note?" },
   ],
