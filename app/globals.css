@@ -64,3 +64,11 @@ body {
   from { top: 4%; }
   to { top: 94%; }
 }
+
+/* Page-change loader (components/ui/RouteLoader.tsx) */
+@keyframes route-bar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(300%); }
+}
+.route-bar { animation: route-bar 1s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .route-bar { animation: none; width: 100%; } }
