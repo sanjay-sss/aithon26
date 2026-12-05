@@ -285,7 +285,7 @@ async function askGroq(prompt: string, system?: string, image?: AiImage, json = 
 // Groq Whisper first (free, ~20 requests/min, handles Tamil), then Gemini with the audio inline as backup.
 // Whisper's "prompt" is a spelling hint, not an instruction: it helps with names and medicine words.
 const WHISPER_HINT =
-  "Ramesh, Lakshmi, stroke, MRI, CT scan, HbA1c, lipid profile, Atorvastatin, Clopidogrel, Aspirin, Metformin, " +
+  "Palanisamy, Lakshmi, Priya, stroke, MRI, CT scan, HbA1c, lipid profile, Atorvastatin, Clopidogrel, Aspirin, Metformin, " +
   "Amlodipine, Telmisartan, Penicillin, neurology, cardiology, Coimbatore, GKNM, KMCH, PSG.";
 
 /** Whisper sometimes "hears" these in silence or noise. */

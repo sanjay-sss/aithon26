@@ -1,6 +1,6 @@
 // "About this medicine" (the ✨ button next to each medicine). Everything here is CODE, not AI:
 //  1. about       — a plain-language general description from a fixed reference list (simplified from
-//                   MedlinePlus, U.S. National Library of Medicine). General information, not about Ramesh.
+//                   MedlinePlus, U.S. National Library of Medicine). General information, not about Palanisamy.
 //  2. how_to_take — decodes the instruction codes on his own records ("0-0-1", "BD", "HS", "before food").
 //  3. history     — every confirmed record that mentions the medicine: who, when, dose changes, bills.
 // No advice: never says to start, stop or change anything. Used by POST /api/medicine.
@@ -45,8 +45,8 @@ export type MedicineInfo = {
 // ---------- 1. General description (fixed list, reviewed by the team) ----------
 
 const SOURCE: Record<Lang, string> = {
-  en: "General information, simplified from MedlinePlus (U.S. National Library of Medicine). Not specific to Ramesh.",
-  ta: "பொதுவான தகவல், MedlinePlus (அமெரிக்க தேசிய மருத்துவ நூலகம்) அடிப்படையில் எளிமைப்படுத்தப்பட்டது. ரமேஷுக்கு மட்டுமானது அல்ல.",
+  en: "General information, simplified from MedlinePlus (U.S. National Library of Medicine). Not specific to Palanisamy.",
+  ta: "பொதுவான தகவல், MedlinePlus (அமெரிக்க தேசிய மருத்துவ நூலகம்) அடிப்படையில் எளிமைப்படுத்தப்பட்டது. பழனிசாமிக்கு மட்டுமானது அல்ல.",
 };
 
 const ABOUT: Record<string, Record<Lang, string>> = {

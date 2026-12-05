@@ -49,11 +49,11 @@ export const en = {
 
   summary: {
     title: "For the doctor",
-    intro: "One page for the doctor, built only from Ramesh's checked records. Tap any item to see the paper it came from.",
+    intro: "One page for the doctor, built only from Palanisamy's checked records. Tap any item to see the paper it came from.",
     steps: ["Pick the visit", "Check the page", "Share by QR"],
     chooseVisit: "Which visit is this?",
     visitHelp: {
-      new_specialist: "A doctor seeing Ramesh for the first time: the full picture, plus questions to ask.",
+      new_specialist: "A doctor seeing Palanisamy for the first time: the full picture, plus questions to ask.",
       emergency: "Allergies and blood thinners first, so a doctor sees them in seconds.",
       follow_up: "Current medicines, and the tests and follow-ups asked for at earlier visits.",
     },
@@ -91,7 +91,7 @@ export const en = {
     copy: "Copy link",
     copied: "Copied",
     consentTitle: "Share with a doctor?",
-    consentBody: "You're sharing Ramesh's {visit} summary: medicines, conditions, allergies and tests. The link works for 24 hours. Original photos are not shared.",
+    consentBody: "You're sharing Palanisamy's {visit} summary: medicines, conditions, allergies and tests. The link works for 24 hours. Original photos are not shared.",
     consentShare: "Share",
     consentCancel: "Not now",
     creating: "Creating the link…",
@@ -102,8 +102,8 @@ export const en = {
   chat: {
     title: "Ask your records",
     permanentLine:
-      "Answers come only from Ramesh's checked records. This app never advises starting, stopping or changing medicines.",
-    placeholder: "Ask about Ramesh's records…",
+      "Answers come only from Palanisamy's checked records. This app never advises starting, stopping or changing medicines.",
+    placeholder: "Ask about Palanisamy's records…",
     send: "Ask",
     sources: "Sources",
   },
@@ -171,7 +171,7 @@ export const en = {
   consent: {
     title: "Share with a doctor?",
     body: (visit: string) =>
-      `You're sharing Ramesh's ${visit} summary: medicines, conditions, allergies and tests. The link works for 24 hours. Original photos are not shared.`,
+      `You're sharing Palanisamy's ${visit} summary: medicines, conditions, allergies and tests. The link works for 24 hours. Original photos are not shared.`,
     share: "Share",
     cancel: "Not now",
   },
@@ -225,7 +225,7 @@ export const en = {
     thinking: "Looking in the records…",
     error: "Could not get an answer. Please try again.",
     suggestions: ["What tablets does Appa take?", "Does he have any allergies?", "Should he stop the statin?"],
-    empty: "Ask a question about Ramesh's checked records.",
+    empty: "Ask a question about Palanisamy's checked records.",
   },
 
   // C26: events the family reports (not from a document).
@@ -325,7 +325,7 @@ export const ta: Strings = {
 
   summary: {
     title: "மருத்துவருக்கான சுருக்கம்",
-    intro: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து மட்டுமே உருவான, மருத்துவருக்கான ஒரு பக்கம். எந்தத் தகவலைத் தொட்டாலும் அது வந்த ஆவணம் தெரியும்.",
+    intro: "பழனிசாமியின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து மட்டுமே உருவான, மருத்துவருக்கான ஒரு பக்கம். எந்தத் தகவலைத் தொட்டாலும் அது வந்த ஆவணம் தெரியும்.",
     steps: ["சந்திப்பைத் தேர்வு செய்யுங்கள்", "பக்கத்தைச் சரிபாருங்கள்", "QR மூலம் பகிருங்கள்"],
     chooseVisit: "இது எந்த வகைச் சந்திப்பு?",
     visitHelp: {
@@ -367,7 +367,7 @@ export const ta: Strings = {
     copy: "இணைப்பை நகலெடு",
     copied: "நகலெடுக்கப்பட்டது",
     consentTitle: "மருத்துவருடன் பகிரவா?",
-    consentBody: "ரமேஷின் {visit} சுருக்கத்தைப் பகிர்கிறீர்கள்: மருந்துகள், நோய்கள், ஒவ்வாமைகள், பரிசோதனைகள். இந்த இணைப்பு 24 மணி நேரம் மட்டுமே செயல்படும். அசல் புகைப்படங்கள் பகிரப்படாது.",
+    consentBody: "பழனிசாமியின் {visit} சுருக்கத்தைப் பகிர்கிறீர்கள்: மருந்துகள், நோய்கள், ஒவ்வாமைகள், பரிசோதனைகள். இந்த இணைப்பு 24 மணி நேரம் மட்டுமே செயல்படும். அசல் புகைப்படங்கள் பகிரப்படாது.",
     consentShare: "பகிர்",
     consentCancel: "இப்போது வேண்டாம்",
     creating: "இணைப்பு உருவாக்கப்படுகிறது…",
@@ -378,8 +378,8 @@ export const ta: Strings = {
   chat: {
     title: "உங்கள் ஆவணங்களைக் கேளுங்கள்",
     permanentLine:
-      "பதில்கள் ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து மட்டுமே வரும். மருந்துகளைத் தொடங்கவோ, நிறுத்தவோ, மாற்றவோ இந்த செயலி ஒருபோதும் ஆலோசனை வழங்காது.",
-    placeholder: "ரமேஷின் ஆவணங்களைப் பற்றிக் கேளுங்கள்…",
+      "பதில்கள் பழனிசாமியின் சரிபார்க்கப்பட்ட ஆவணங்களிலிருந்து மட்டுமே வரும். மருந்துகளைத் தொடங்கவோ, நிறுத்தவோ, மாற்றவோ இந்த செயலி ஒருபோதும் ஆலோசனை வழங்காது.",
+    placeholder: "பழனிசாமியின் ஆவணங்களைப் பற்றிக் கேளுங்கள்…",
     send: "கேள்",
     sources: "மூலங்கள்",
   },
@@ -447,7 +447,7 @@ export const ta: Strings = {
   consent: {
     title: "மருத்துவருடன் பகிரலாமா?",
     body: (visit: string) =>
-      `நீங்கள் ரமேஷின் ${visit} சுருக்கத்தைப் பகிர்கிறீர்கள்: மருந்துகள், நோய் நிலைகள், ஒவ்வாமைகள் மற்றும் பரிசோதனைகள். இணைப்பு 24 மணி நேரம் செயல்படும். அசல் புகைப்படங்கள் பகிரப்படாது.`,
+      `நீங்கள் பழனிசாமியின் ${visit} சுருக்கத்தைப் பகிர்கிறீர்கள்: மருந்துகள், நோய் நிலைகள், ஒவ்வாமைகள் மற்றும் பரிசோதனைகள். இணைப்பு 24 மணி நேரம் செயல்படும். அசல் புகைப்படங்கள் பகிரப்படாது.`,
     share: "பகிர்",
     cancel: "இப்போது வேண்டாம்",
   },
@@ -501,7 +501,7 @@ export const ta: Strings = {
     thinking: "ஆவணங்களில் தேடுகிறது…",
     error: "பதிலைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "ஸ்டேடினை நிறுத்தலாமா?"],
-    empty: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களைப் பற்றி கேள்வி கேளுங்கள்.",
+    empty: "பழனிசாமியின் சரிபார்க்கப்பட்ட ஆவணங்களைப் பற்றி கேள்வி கேளுங்கள்.",
   },
 
   events: {
