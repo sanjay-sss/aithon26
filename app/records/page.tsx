@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink, Button } from "@/components/ui/Button";
 import { Card, PageTitle } from "@/components/ui/Card";
 import { Cited, fmtDate } from "@/components/ui/Cited";
+import FamilyEvents from "@/components/screens/FamilyEvents";
 import { useLang } from "@/components/ui/lang";
 import { getRecords } from "@/lib/api-client";
 import { CAREGIVER } from "@/lib/patient";
@@ -71,6 +72,11 @@ function Records() {
           {t.add.saved}
         </p>
       )}
+
+      {/* C26: what the family reported (falls, fever, missed doses), with the date. */}
+      <section className="rounded-2xl border border-line bg-surface p-4">
+        <FamilyEvents />
+      </section>
 
       {state.status === "loading" && <p className="text-sm text-muted">{t.common.loading}</p>}
 

@@ -205,6 +205,22 @@ export const en = {
     empty: "Ask a question about Ramesh's checked records.",
   },
 
+  // C26: events the family reports (not from a document).
+  events: {
+    title: "Reported by family",
+    sub: "A fall, fever, a missed dose: anything you noticed, with the date. Shown to the doctor, labelled as your words.",
+    add: "Add an event",
+    dateLabel: "When",
+    textLabel: "What happened",
+    placeholder: "e.g. Fell in the bathroom this morning, small cut on the forehead",
+    save: "Save event",
+    saved: "Saved. It now shows on the doctor's page.",
+    empty: "Nothing reported yet.",
+    loadError: "Could not load events.",
+    saveError: "Could not save. Please try again.",
+    notDocument: "Family's words, not from a document",
+  },
+
   dash: {
     overview: "Overview",
     recordsTile: "Records",
@@ -428,6 +444,21 @@ export const ta: Strings = {
     error: "பதிலைப் பெற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
     suggestions: ["அப்பா என்ன மாத்திரை சாப்பிடுகிறார்?", "அவருக்கு ஏதேனும் ஒவ்வாமை உள்ளதா?", "ஸ்டேடினை நிறுத்தலாமா?"],
     empty: "ரமேஷின் சரிபார்க்கப்பட்ட ஆவணங்களைப் பற்றி கேள்வி கேளுங்கள்.",
+  },
+
+  events: {
+    title: "குடும்பம் தெரிவித்தவை",
+    sub: "விழுதல், காய்ச்சல், மருந்து தவறியது — நீங்கள் கவனித்த எதையும் தேதியுடன் எழுதுங்கள். இது உங்கள் வார்த்தைகள் என்ற குறிப்புடன் மருத்துவருக்குக் காட்டப்படும்.",
+    add: "நிகழ்வைச் சேர்",
+    dateLabel: "எப்போது",
+    textLabel: "என்ன நடந்தது",
+    placeholder: "எ.கா. இன்று காலை குளியலறையில் விழுந்தார், நெற்றியில் சிறு காயம்",
+    save: "நிகழ்வைச் சேமி",
+    saved: "சேமிக்கப்பட்டது. இது மருத்துவரின் பக்கத்தில் தெரியும்.",
+    empty: "இதுவரை எதுவும் தெரிவிக்கப்படவில்லை.",
+    loadError: "நிகழ்வுகளை ஏற்ற முடியவில்லை.",
+    saveError: "சேமிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.",
+    notDocument: "குடும்பத்தின் வார்த்தைகள், ஆவணத்திலிருந்து அல்ல",
   },
 
   dash: {

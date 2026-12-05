@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageTitle, SectionCard } from "@/components/ui/Card";
 import { Cited, fmtDate } from "@/components/ui/Cited";
+import { FamilyEventList } from "@/components/ui/FamilyEventList";
 import { useLang } from "@/components/ui/lang";
 import { PATIENT } from "@/lib/patient";
 import type { Summary, SummaryMedicine, VisitType } from "@/lib/types";
@@ -249,12 +250,18 @@ function SummaryBody({ s }: { s: Summary }) {
     </SectionCard>
   );
 
+  // C26: the family's own reports, shown apart from the cited facts and labelled as such.
+  const familyEvents = (s.family_events?.length ?? 0) > 0 && (
+    <FamilyEventList key="family" items={s.family_events!} title={t.events.title} note={t.events.notDocument} />
+  );
+
   // Emergency: allergies → blood thinners and insulin → other medicines → conditions → last discharge → key tests → contact.
   const sections = emergency
-    ? [allergies, thinnersBlock, medicines, needsChecking, conditions, discharge, tests, contact, gaps]
+    ? [allergies, thinnersBlock, medicines, needsChecking, familyEvents, conditions, discharge, tests, contact, gaps]
     : [
         gaps,
         questions,
+        familyEvents,
         medicines,
         needsChecking,
         <Fold key="conditions-allergies" title={x.conditionsAllergies}>{conditions}{allergies}</Fold>,
