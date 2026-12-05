@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { startDemo } from "@/lib/auth";
+import { enterApp, startDemo } from "@/lib/auth";
 import { authClient } from "./auth-client";
 import { PRODUCT_NAME } from "./brand";
 
@@ -71,6 +71,7 @@ export default function AuthForm({ mode }: { mode: Mode }) {
       setInfo("Account created. Check your email to confirm, then log in.");
       return;
     }
+    enterApp();
     router.push("/");
   }
 
