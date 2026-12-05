@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Tamil } from "next/font/google";
+import AuthGate from "@/components/ui/AuthGate";
 import BottomNav from "@/components/ui/BottomNav";
 import Sidebar from "@/components/ui/Sidebar";
 import SiteHeader from "@/components/ui/SiteHeader";
@@ -28,19 +29,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full lg:flex">
         {/* usePathname() needs a Suspense boundary in this Next version */}
         <Suspense fallback={null}>
-          <Sidebar />
-        </Suspense>
+          {/* Caregiver screens need sign-in (or "Continue to the demo"); marketing, login and doctor view are public. */}
+          <AuthGate>
+            <Sidebar />
         <div className="flex min-h-screen min-w-0 flex-1 flex-col">
-          <Suspense fallback={null}>
             <SiteHeader />
-          </Suspense>
           {/* A page can ask for the wide layout (dashboard) by rendering an element with data-wide. */}
           <main className="mx-auto w-full max-w-3xl flex-1 px-4 pb-32 pt-5 has-[[data-wide]]:max-w-6xl lg:px-8 lg:py-8 lg:pb-8">
             {children}
           </main>
         </div>
-        <Suspense fallback={null}>
-          <BottomNav />
+            <BottomNav />
+          </AuthGate>
         </Suspense>
       </body>
     </html>

@@ -5,12 +5,12 @@ import Steps from "./Steps";
 
 // Marketing page, before sign-in. Product only: no patient names, records or medicines.
 // All text lives in COPY so it is easy to translate later.
-// No sign-in today (13:25 task list): every "Try the demo" goes straight to the app. /welcome/login and /welcome/signup
-// exist but are not linked; accounts are a pitch "next step".
+// Flow: this page -> Log in (or "Continue to the demo" on the login page) -> the app. Logged-out visitors to the app land here.
 
 const COPY = {
   tryDemo: "Try the demo",
   tryDemoHero: "Try the demo (synthetic data)",
+  logIn: "Log in",
   headline: "Your family's medical records, ready before the emergency.",
   subline:
     "Collect paper records from every hospital and clinic. Get a checked summary for any visit. Share it with the doctor by QR – in Tamil or English.",
@@ -68,8 +68,8 @@ export default function WelcomePage() {
             {PRODUCT_NAME}
           </span>
           <div className="flex items-center gap-2">
-            <Link href="/" className="inline-flex min-h-11 items-center rounded-xl bg-[var(--c-primary)] px-4 text-sm font-semibold text-white hover:bg-[var(--c-dark)]">
-              {COPY.tryDemo}
+            <Link href="/welcome/login" className="inline-flex min-h-11 items-center rounded-xl bg-[var(--c-primary)] px-5 text-sm font-semibold text-white hover:bg-[var(--c-dark)]">
+              {COPY.logIn}
             </Link>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function WelcomePage() {
             </h1>
             <p className="max-w-prose text-lg text-[var(--c-muted)]">{COPY.subline}</p>
             <div>
-              <Link href="/" className={cta}>
+              <Link href="/welcome/login" className={cta}>
                 {COPY.tryDemoHero}
               </Link>
             </div>
@@ -162,7 +162,7 @@ export default function WelcomePage() {
               <p className="text-[var(--c-muted)]">{COPY.forText}</p>
             </div>
             <div className="flex flex-col gap-2">
-              <Link href="/" className={cta}>
+              <Link href="/welcome/login" className={cta}>
                 {COPY.tryDemo}
               </Link>
               <p className="text-sm text-[var(--c-muted)]">{COPY.finalNote}</p>

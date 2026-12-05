@@ -32,6 +32,7 @@ export const en = {
 
   common: {
     syntheticBanner: "SYNTHETIC DEMO DATA – not a real patient",
+    logout: "Log out",
     footer: "Recorded facts from the documents listed. For the treating doctor to interpret.",
     loading: "Loading…",
     save: "Save",
@@ -249,6 +250,7 @@ export const ta: Strings = {
 
   common: {
     syntheticBanner: "செயற்கை டெமோ தரவு – உண்மையான நோயாளி அல்ல",
+    logout: "வெளியேறு",
     footer: "பட்டியலிடப்பட்ட ஆவணங்களில் பதிவான தகவல்கள். சிகிச்சை அளிக்கும் மருத்துவர் விளக்கிக் கொள்வதற்காக.",
     loading: "ஏற்றுகிறது…",
     save: "சேமி",

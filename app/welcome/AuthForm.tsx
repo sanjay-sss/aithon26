@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { startDemo } from "@/lib/auth";
 import { authClient } from "./auth-client";
 import { PRODUCT_NAME } from "./brand";
 
-// Sign-in and sign-up with Supabase email/password. The app itself is not gated yet: "Continue to the demo"
-// stays as a fallback so the pitch never depends on sign-in working.
+// Sign-in and sign-up with Supabase email/password; the app (AuthGate) needs this session or "Continue to the demo".
+// The demo button stays as a fallback so the pitch never depends on sign-in working.
 type Mode = "login" | "signup";
 
 const COPY = {
@@ -129,12 +130,16 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         </button>
       </form>
 
-      <Link
-        href="/"
+      <button
+        type="button"
+        onClick={() => {
+          startDemo();
+          router.push("/");
+        }}
         className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[var(--c-primary)] px-6 text-base font-semibold text-[var(--c-primary)] hover:bg-[var(--c-tint)]"
       >
         Continue to the demo
-      </Link>
+      </button>
 
       <p className="text-sm text-[var(--c-muted)]">
         {c.switchText}{" "}

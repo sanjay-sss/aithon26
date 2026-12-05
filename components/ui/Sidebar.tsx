@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageSwitch from "./LanguageSwitch";
+import LogoutButton from "./LogoutButton";
 import { useLang } from "./lang";
 import { hasAppChrome, ICONS, isActive } from "./nav";
 
@@ -60,6 +61,7 @@ export default function Sidebar() {
 
       <div className="mt-auto flex flex-col gap-3">
         <LanguageSwitch />
+        <LogoutButton className="w-fit" />
         <p className="text-xs leading-relaxed text-muted">{t.landing.demoNotice}</p>
       </div>
     </aside>

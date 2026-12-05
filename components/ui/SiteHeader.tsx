@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import LanguageSwitch from "./LanguageSwitch";
+import LogoutButton from "./LogoutButton";
 import { useLang } from "./lang";
 import { hasAppChrome } from "./nav";
 
@@ -25,7 +26,10 @@ export default function SiteHeader() {
             {t.landing.synthetic}
           </span>
         </Link>
-        <LanguageSwitch compact />
+        <div className="flex shrink-0 items-center gap-1">
+          <LanguageSwitch compact />
+          <LogoutButton className="px-2" />
+        </div>
       </div>
     </header>
   );
