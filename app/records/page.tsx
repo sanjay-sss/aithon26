@@ -10,6 +10,7 @@ import { Card, PageTitle } from "@/components/ui/Card";
 import { Cited, fmtDate } from "@/components/ui/Cited";
 import FamilyEvents from "@/components/screens/FamilyEvents";
 import { useLang } from "@/components/ui/lang";
+import PhotoThumb from "@/components/ui/PhotoThumb";
 import { getRecords } from "@/lib/api-client";
 import { CAREGIVER } from "@/lib/patient";
 import type { MedicalRecord } from "@/lib/types";
@@ -109,11 +110,15 @@ function RecordCard({ r }: { r: MedicalRecord }) {
   return (
     <Card className="p-0! sm:p-0!">
       <div className="flex items-center gap-3 p-4">
-        <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-xl ${ok ? "bg-background text-ink ring-1 ring-line" : "bg-notice text-stamp"}`}>
-          <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-            <path d={TYPE_ICON[r.type]} />
-          </svg>
-        </span>
+        {r.photo_path ? (
+          <PhotoThumb path={r.photo_path} />
+        ) : (
+          <span aria-hidden className={`grid size-14 shrink-0 place-items-center rounded-xl ${ok ? "bg-background text-ink ring-1 ring-line" : "bg-notice text-stamp"}`}>
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+              <path d={TYPE_ICON[r.type]} />
+            </svg>
+          </span>
+        )}
         <div className="min-w-0 flex-1">
           <div className="flex items-center justify-between gap-2">
             <h2 className="truncate font-semibold">{t.recordTypes[r.type]}</h2>

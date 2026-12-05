@@ -114,10 +114,17 @@ export default function RecordReview({
         <SectionCard title={t.add.medicines}>
           {meds.map((m, i) => (
             <Item key={i} source={m.source_text} onRemove={() => drop(meds, setMeds, i)}>
-              <p className="font-medium">
-                {m.name} {m.dose && <span className="tabular-nums">{m.dose}</span>}
-                {m.frequency && <span className="text-sm font-normal tabular-nums text-muted"> · {m.frequency}</span>}
-              </p>
+              <Field label={t.add.medName}>
+                <input className={input} value={m.name} onChange={(e) => patch(meds, setMeds, i, { name: e.target.value })} />
+              </Field>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label={t.add.doseLabel}>
+                  <input className={`${input} tabular-nums`} value={m.dose} onChange={(e) => patch(meds, setMeds, i, { dose: e.target.value })} />
+                </Field>
+                <Field label={t.add.freqLabel}>
+                  <input className={`${input} tabular-nums`} value={m.frequency} onChange={(e) => patch(meds, setMeds, i, { frequency: e.target.value })} />
+                </Field>
+              </div>
               <Field label={t.add.genericLabel}>
                 <input
                   className={`${input} ${m.generic?.trim() ? "" : "border-check bg-check-soft"}`}
@@ -155,9 +162,17 @@ export default function RecordReview({
         <SectionCard title={t.recordsUi.tests}>
           {tests.map((k, i) => (
             <Item key={i} source={k.source_text} onRemove={() => drop(tests, setTests, i)}>
-              <p className="font-medium">
-                {k.name}: <span className="tabular-nums">{k.value} {k.unit}</span>
-              </p>
+              <Field label={t.add.testName}>
+                <input className={input} value={k.name} onChange={(e) => patch(tests, setTests, i, { name: e.target.value })} />
+              </Field>
+              <div className="grid grid-cols-2 gap-3">
+                <Field label={t.add.testValue}>
+                  <input className={`${input} tabular-nums`} value={k.value} onChange={(e) => patch(tests, setTests, i, { value: e.target.value })} />
+                </Field>
+                <Field label={t.add.testUnit}>
+                  <input className={input} value={k.unit} onChange={(e) => patch(tests, setTests, i, { unit: e.target.value })} />
+                </Field>
+              </div>
             </Item>
           ))}
         </SectionCard>
@@ -167,7 +182,9 @@ export default function RecordReview({
         <SectionCard title={t.recordsUi.followUps}>
           {follow.map((f, i) => (
             <Item key={i} source={f.source_text} onRemove={() => drop(follow, setFollow, i)}>
-              <p className="font-medium">{f.text}</p>
+              <Field label={t.add.followText}>
+                <input className={input} value={f.text} onChange={(e) => patch(follow, setFollow, i, { text: e.target.value })} />
+              </Field>
             </Item>
           ))}
         </SectionCard>

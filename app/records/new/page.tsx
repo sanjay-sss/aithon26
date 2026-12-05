@@ -18,6 +18,7 @@ export default function AddRecord() {
   const { t } = useLang();
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
+  const camRef = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState("");
   const [step, setStep] = useState<Step>({ name: "pick" });
   const [busy, setBusy] = useState(false);
@@ -50,6 +51,7 @@ export default function AddRecord() {
   const reset = () => {
     setStep({ name: "pick" });
     if (fileRef.current) fileRef.current.value = "";
+    if (camRef.current) camRef.current.value = "";
   };
 
   if (step.name === "reading") return <Reading preview={step.preview} />;
@@ -91,23 +93,14 @@ export default function AddRecord() {
         </label>
       </Card>
 
+      {/* Camera opens the camera straight away on phones (capture); Gallery opens the photo picker. */}
+      <input ref={camRef} type="file" accept="image/*" capture="environment" className="sr-only" tabIndex={-1} onChange={(e) => onFile(e.target.files?.[0])} />
       <input ref={fileRef} type="file" accept="image/*" className="sr-only" tabIndex={-1} onChange={(e) => onFile(e.target.files?.[0])} />
-      <button
-        type="button"
-        onClick={() => fileRef.current?.click()}
-        className="grid min-h-52 place-items-center rounded-2xl border-2 border-dashed border-primary/30 bg-surface p-5 text-center hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-      >
-        <span className="flex flex-col items-center">
-          <span aria-hidden className="mb-3 grid size-14 place-items-center rounded-full bg-primary-soft text-primary">
-            <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
-              <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
-              <circle cx="12" cy="13" r="3.5" />
-            </svg>
-          </span>
-          <span className="block text-lg font-semibold">{t.add.takePhoto}</span>
-          <span className="block text-sm text-muted">{t.add.demoHint}</span>
-        </span>
-      </button>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <PickButton onClick={() => camRef.current?.click()} primary title={t.add.camera} sub={t.add.cameraSub} icon="M4 8h3l2-3h6l2 3h3v11H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" />
+        <PickButton onClick={() => fileRef.current?.click()} title={t.add.gallery} sub={t.add.gallerySub} icon="M4 5h16v14H4z M4 16l5-5 4 4 3-3 4 4 M9 9h.01" />
+      </div>
+      <p className="text-center text-sm text-muted">{t.add.demoHint}</p>
 
       {step.name === "readError" && (
         <Button variant="secondary" onClick={reset}>
@@ -156,5 +149,23 @@ function Reading({ preview }: { preview: string }) {
       </ol>
       <p className="text-sm text-muted">{t.add.readingSub}</p>
     </div>
+  );
+}
+
+function PickButton({ onClick, title, sub, icon, primary }: { onClick: () => void; title: string; sub: string; icon: string; primary?: boolean }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex min-h-32 flex-col items-center justify-center gap-1 rounded-2xl border-2 p-4 text-center transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        primary ? "border-primary bg-primary text-white" : "border-dashed border-primary/30 bg-surface hover:bg-primary-soft"
+      }`}
+    >
+      <span aria-hidden className={`mb-1 grid size-12 place-items-center rounded-full ${primary ? "bg-white/15" : "bg-primary-soft text-primary"}`}>
+        <svg viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={icon} /></svg>
+      </span>
+      <span className="text-base font-semibold">{title}</span>
+      <span className={`text-sm ${primary ? "text-white/85" : "text-muted"}`}>{sub}</span>
+    </button>
   );
 }
