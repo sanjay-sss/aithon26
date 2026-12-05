@@ -112,7 +112,7 @@ export default function ChatPage() {
             {t.chatUi.thinking}
           </p>
         )}
-        <div ref={end} className="scroll-mb-28" />
+        <div ref={end} className="scroll-mb-40" />
       </div>
 
       <form
@@ -120,7 +120,7 @@ export default function ChatPage() {
           e.preventDefault();
           ask(q);
         }}
-        className="sticky bottom-0 mt-4 flex gap-2 bg-background py-3"
+        className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] mt-4 flex gap-2 bg-background py-3 lg:bottom-0"
       >
         <label className="flex-1">
           <span className="sr-only">{t.chat.placeholder}</span>

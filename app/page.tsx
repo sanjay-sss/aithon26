@@ -45,8 +45,48 @@ export default function Dashboard() {
 
   return (
     <div data-wide className="flex flex-col gap-6">
-      {/* Who */}
-      <header className="flex flex-wrap items-end justify-between gap-4">
+      {/* Phone: the patient's file card */}
+      <section className="relative overflow-hidden rounded-3xl border border-line bg-surface p-4 pl-5 lg:hidden">
+        <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-primary" />
+        <div className="flex items-center gap-3">
+          <div aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary text-xl font-semibold text-white">
+            {PATIENT.name.split(" ").map((w) => w[0]).join("")}
+          </div>
+          <div className="min-w-0">
+            <h1 className="text-xl font-semibold leading-tight tracking-tight">
+              {PATIENT.name}, {PATIENT.age}
+            </h1>
+            <p className="text-sm text-muted">
+              {t.landing.bloodGroup} {PATIENT.blood_group} · {t.landing.caregiver}: {CAREGIVER.name}
+            </p>
+          </div>
+        </div>
+        {s && s.conditions.length > 0 && (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {s.conditions.map((c, i) => (
+              <span key={i} className="rounded-full bg-background px-2.5 py-1 text-xs font-medium ring-1 ring-line">
+                {c.name}
+              </span>
+            ))}
+          </div>
+        )}
+        <a
+          href={`tel:${PATIENT.emergency_contact.phone.replace(/\s/g, "")}`}
+          className="mt-3 flex min-h-14 items-center justify-between gap-3 rounded-2xl bg-background px-4 py-2 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-primary"
+        >
+          <span className="min-w-0">
+            <span className="block text-xs text-muted">{t.landing.emergencyContact}</span>
+            <span className="block truncate text-sm font-medium">{PATIENT.emergency_contact.name}</span>
+            <span className="block font-mono text-sm">{PATIENT.emergency_contact.phone}</span>
+          </span>
+          <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-ok text-white">
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" /></svg>
+          </span>
+        </a>
+      </section>
+
+      {/* Desktop: who */}
+      <header className="hidden flex-wrap items-end justify-between gap-4 lg:flex">
         <div>
           <p className="text-sm text-muted">
             {d.overview} · {t.landing.caregiver}: {CAREGIVER.name}
@@ -79,14 +119,23 @@ export default function Dashboard() {
         </span>
       </Link>
 
+      {/* Phone: everyday actions */}
+      <section aria-label={t.dash.actions} className="grid grid-cols-2 gap-3 lg:hidden">
+        <Action href="/records/new" label={t.home.addRecord} icon="M12 5v14M5 12h14" />
+        <Action href="/visit" label={t.home.prepare} icon="M4 6h16M4 12h16M4 18h10" />
+        <Action href="/chat" label={t.home.ask} icon="M4 5h16v11H9l-5 4z" />
+        <Action href="/share" label={t.summary.share} icon="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6" />
+      </section>
+
       {data?.error && <p className="rounded-xl bg-notice p-4 text-sm text-notice-ink">{t.summary.loadError}</p>}
 
       {/* At a glance */}
       <section aria-label={d.overview} className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <Tile href="/records" label={d.recordsTile} value={ready ? String(records.length) : "–"} sub={ready ? d.recordsSub(confirmed, unchecked) : undefined} />
-        <Tile href="/visit" label={d.medicinesTile} value={ready ? String(s!.medicines.length) : "–"} sub={ready ? d.medicinesSub(thinners.length) : undefined} />
-        <Tile href="/visit" label={d.gapsTile} value={ready ? String(s!.gaps.length) : "–"} sub={d.gapsSub} />
+        <Tile icon="M6 3h9l4 4v14H6z M14 3v5h5" href="/records" label={d.recordsTile} value={ready ? String(records.length) : "–"} sub={ready ? d.recordsSub(confirmed, unchecked) : undefined} />
+        <Tile icon="M8 3h8v4H8z M7 7h10v14H7z M7 13h10" href="/visit" label={d.medicinesTile} value={ready ? String(s!.medicines.length) : "–"} sub={ready ? d.medicinesSub(thinners.length) : undefined} />
+        <Tile icon="M12 7v6M12 17h.01M4 12a8 8 0 1 0 16 0 8 8 0 0 0-16 0" href="/visit" label={d.gapsTile} value={ready ? String(s!.gaps.length) : "–"} sub={d.gapsSub} />
         <Tile
+          icon="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"
           href="/visit?type=emergency"
           label={d.allergiesTile}
           value={ready ? (s!.allergies.length ? String(s!.allergies.length) : d.allergiesNone) : "–"}
@@ -145,7 +194,8 @@ export default function Dashboard() {
             </ol>
           </Panel>
 
-          {/* Actions */}
+          {/* Actions (desktop; phones have the tiles and the tab bar) */}
+          <div className="hidden lg:block">
           <Panel title={d.actions}>
             <div className="grid gap-2">
               <ButtonLink href="/records/new">{t.home.addRecord}</ButtonLink>
@@ -153,6 +203,7 @@ export default function Dashboard() {
               <ButtonLink href="/share" variant="secondary">{t.summary.share}</ButtonLink>
             </div>
           </Panel>
+          </div>
         </div>
       </div>
 
@@ -161,12 +212,28 @@ export default function Dashboard() {
   );
 }
 
-function Tile({ href, label, value, sub }: { href: string; label: string; value: string; sub?: string }) {
+function Tile({ href, label, value, sub, icon }: { href: string; label: string; value: string; sub?: string; icon: string }) {
   return (
-    <Link href={href} className="rounded-2xl border border-line bg-surface p-4 hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
-      <span className="block text-sm text-muted">{label}</span>
-      <span className="mt-1 block text-3xl font-semibold tracking-tight text-primary">{value}</span>
+    <Link href={href} className="rounded-2xl border border-line bg-surface p-4 transition-transform hover:bg-primary-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <span className="flex items-center justify-between gap-2">
+        <span className="text-sm text-muted">{label}</span>
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+          <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={icon} /></svg>
+        </span>
+      </span>
+      <span className="mt-2 block text-3xl font-semibold tracking-tight text-primary">{value}</span>
       {sub && <span className="mt-1 block text-xs leading-snug text-muted">{sub}</span>}
+    </Link>
+  );
+}
+
+function Action({ href, label, icon }: { href: string; label: string; icon: string }) {
+  return (
+    <Link href={href} className="flex min-h-20 flex-col justify-between gap-2 rounded-2xl border border-line bg-surface p-3.5 transition-transform active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+      <span aria-hidden className="grid size-9 place-items-center rounded-xl bg-primary-soft text-primary">
+        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={icon} /></svg>
+      </span>
+      <span className="text-sm font-medium leading-snug">{label}</span>
     </Link>
   );
 }
