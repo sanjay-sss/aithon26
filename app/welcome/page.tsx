@@ -29,7 +29,7 @@ const COPY = {
     { value: "32.8%", text: "covered diagnosis, medication, care advice and follow-up" },
     { value: "24 h", text: "how long a shared summary stays open, then it expires" },
   ],
-  statSource: "First three: study of 513 chronic-disease outpatients in India (cited in the AIthon26 brief).",
+  statSource: "First three: study of 513 chronic-disease outpatients in India.",
 
   familiesEyebrow: "For families",
   familiesTitle: "Photograph the paper. Check it once. Done.",
@@ -97,7 +97,7 @@ const COPY = {
     { h: "App", items: [["Open the app", "/welcome/login"]] },
   ],
   footerDemo: "Organises your records; never diagnoses or advises. The doctor decides.",
-  footerTeam: "AIthon26 · Team Tentellect · Coimbatore",
+  footerTeam: "Team Tentellect · Coimbatore",
 };
 
 export const metadata: Metadata = {

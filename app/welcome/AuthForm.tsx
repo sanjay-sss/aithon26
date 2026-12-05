@@ -86,10 +86,6 @@ export default function AuthForm({ mode }: { mode: Mode }) {
         <p className="text-[var(--c-muted)]">{c.sub}</p>
       </div>
 
-      <div className="rounded-xl bg-[var(--c-check-soft)] px-4 py-3 text-sm text-[var(--c-check)]">
-        Your account only signs you in. Do not enter real patient details.
-      </div>
-
       <form onSubmit={submit} className="flex flex-col gap-4">
         {mode === "signup" && (
           <label className="flex flex-col gap-1.5 text-sm font-semibold" htmlFor="name">
