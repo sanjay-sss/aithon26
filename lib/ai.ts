@@ -293,10 +293,16 @@ const PHANTOM = /^(thank you\.?|thanks for watching!?|you|bye\.?|\.+|நன்�
 
 type WhisperResponse = { text?: string; segments?: { text: string; no_speech_prob?: number }[] };
 
-export async function transcribe(audio: Blob, mimeType: string, lang: "en" | "ta"): Promise<AiResult> {
+/**
+ * fast = live preview while the user is still speaking: Whisper turbo (own rate limit, quicker), no Gemini backup
+ * (a missed preview is fine; the final transcription on stop uses whisper-large-v3 with the backup).
+ */
+export async function transcribe(audio: Blob, mimeType: string, lang: "en" | "ta", fast = false): Promise<AiResult> {
   const errors: string[] = [];
   if (process.env.GROQ_API_KEY) {
-    const model = process.env.GROQ_WHISPER_MODEL || "whisper-large-v3";
+    const model = fast
+      ? process.env.GROQ_WHISPER_FAST_MODEL || "whisper-large-v3-turbo"
+      : process.env.GROQ_WHISPER_MODEL || "whisper-large-v3";
     try {
       const ext = /mp4|m4a|aac/.test(mimeType) ? "m4a" : /ogg/.test(mimeType) ? "ogg" : /wav/.test(mimeType) ? "wav" : "webm";
       const form = new FormData();
@@ -322,10 +328,11 @@ export async function transcribe(audio: Blob, mimeType: string, lang: "en" | "ta
       return { text: PHANTOM.test(clean) ? "" : clean, provider: "groq", model };
     } catch (err) {
       errors.push(err instanceof Error ? err.message : String(err));
+      if (fast) throw err;
       console.warn("[ai] Groq Whisper failed, trying Gemini:", errors[0].slice(0, 120));
     }
   }
-  if (geminiKeys().length > 0) {
+  if (!fast && geminiKeys().length > 0) {
     const base64 = Buffer.from(await audio.arrayBuffer()).toString("base64");
     const result = await askGemini(
       "Write down exactly what is said in this recording, word for word. Tamil words in Tamil script, English words " +

@@ -1,4 +1,4 @@
-// POST /api/transcribe  multipart: audio (Blob), language ("en" | "ta")  ->  { text, provider }
+// POST /api/transcribe  multipart: audio (Blob), language ("en" | "ta"), fast? ("1" = live preview)  ->  { text, provider }
 // Voice input for the text boxes (chat, record note, family events). Turns speech into text only: nothing is saved,
 // and the caregiver sees and can edit the text before sending. The audio is not stored.
 import { connection } from "next/server";
@@ -20,6 +20,7 @@ export async function POST(request: Request) {
   }
   const audio = form.get("audio");
   const language = form.get("language") === "ta" ? "ta" : "en";
+  const fast = form.get("fast") === "1";
   if (!(audio instanceof Blob) || audio.size === 0) {
     return Response.json({ error: "audio is missing or empty" }, { status: 400 });
   }
@@ -28,11 +29,13 @@ export async function POST(request: Request) {
   if (!/^(audio|video)\//.test(mimeType)) return Response.json({ error: "audio must be an audio file" }, { status: 400 });
 
   try {
-    const result = await transcribe(audio, mimeType, language);
-    console.log(`[api/transcribe] ${result.provider} ${result.model}, ${audio.size} bytes, ${result.text.length} chars`);
+    const result = await transcribe(audio, mimeType, language, fast);
+    console.log(`[api/transcribe] ${fast ? "preview " : ""}${result.provider} ${result.model}, ${audio.size} bytes, ${result.text.length} chars`);
     return Response.json({ text: result.text, provider: result.provider });
   } catch (err) {
-    console.error("[api/transcribe]", err);
-    return Response.json({ error: err instanceof Error ? err.message : "Could not turn the recording into text" }, { status: 500 });
+    const status = /429/.test(String(err)) ? 429 : 500;
+    if (fast) console.warn("[api/transcribe] preview skipped:", String(err).slice(0, 120));
+    else console.error("[api/transcribe]", err);
+    return Response.json({ error: err instanceof Error ? err.message : "Could not turn the recording into text" }, { status });
   }
 }
