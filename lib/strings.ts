@@ -140,6 +140,12 @@ export const en = {
     genericPlaceholder: "Type the generic name",
     allergies: "Allergies",
     saved: "Saved. This record is now used in summaries.",
+    aiSteps: ["Reading the photo, in English or Tamil", "Finding medicines, tests, allergies and follow-ups", "Matching brand names to generic names"],
+    aiBadge: "Read by AI",
+    aiReviewNote: "Check each item against the photo. Nothing is used until you confirm.",
+    aiFound: (n: number) => `${n} ${n === 1 ? "item" : "items"} found`,
+    aiNeedsGeneric: (n: number) => `${n} ${n === 1 ? "needs" : "need"} a generic name`,
+    photoAlt: "The photo you added",
   },
 
   consent: {
@@ -351,6 +357,12 @@ export const ta: Strings = {
     genericPlaceholder: "பொதுப் பெயரை உள்ளிடுங்கள்",
     allergies: "ஒவ்வாமைகள்",
     saved: "சேமிக்கப்பட்டது. இந்த ஆவணம் இனி சுருக்கங்களில் பயன்படுத்தப்படும்.",
+    aiSteps: ["படத்தைப் படிக்கிறது (ஆங்கிலம் அல்லது தமிழ்)", "மருந்துகள், பரிசோதனைகள், ஒவ்வாமைகள், தொடர் சந்திப்புகளைக் கண்டறிகிறது", "பிராண்ட் பெயர்களைப் பொது மருந்துப் பெயர்களுடன் பொருத்துகிறது"],
+    aiBadge: "AI படித்தது",
+    aiReviewNote: "ஒவ்வொன்றையும் படத்துடன் ஒப்பிட்டுப் பாருங்கள். நீங்கள் உறுதி செய்யும் வரை எதுவும் பயன்படுத்தப்படாது.",
+    aiFound: (n: number) => `${n} தகவல்கள் கண்டறியப்பட்டன`,
+    aiNeedsGeneric: (n: number) => `${n} மருந்துக்குப் பொதுப் பெயர் தேவை`,
+    photoAlt: "நீங்கள் சேர்த்த படம்",
   },
 
   consent: {

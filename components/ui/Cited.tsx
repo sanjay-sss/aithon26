@@ -1,4 +1,5 @@
 import type { Source } from "@/lib/types";
+import { Stamp } from "./Stamp";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
@@ -9,9 +10,10 @@ export function fmtDate(d: string | null | undefined) {
 }
 
 /**
- * One fact with its citation: label, provider + date, and tap-to-open source text.
+ * One fact with its citation: the fact on the left, the provider stamp on the right.
+ * Tap the row to open the source slip: full provider, date and the text as written.
  * Native <details>, so it works in server components with no JavaScript.
- * Pass `showLabel` / `hideLabel` to translate the toggle text (default English).
+ * `showLabel` / `hideLabel` are the accessible names of the toggle (visually the stamp is the cue).
  */
 export function Cited({
   source,
@@ -28,18 +30,23 @@ export function Cited({
 }) {
   return (
     <details className="group">
-      <summary className="flex min-h-11 cursor-pointer list-none flex-col justify-center rounded-lg px-1 py-1 marker:hidden hover:bg-background">
-        <span className="font-medium">{label}</span>
-        {sub && <span className="text-sm text-muted">{sub}</span>}
-        <span className="text-sm text-muted">
-          {source.provider} · {fmtDate(source.record_date)}
+      <summary className="-mx-2 flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-2 py-2 marker:hidden hover:bg-background focus-visible:outline-2 focus-visible:outline-primary [&::-webkit-details-marker]:hidden">
+        <span className="min-w-0">
+          <span className="block font-medium leading-snug">{label}</span>
+          {sub && <span className="mt-0.5 block text-sm leading-snug text-muted">{sub}</span>}
         </span>
-        <span className="text-sm text-primary group-open:hidden">{showLabel}</span>
-        <span className="hidden text-sm text-primary group-open:inline">{hideLabel}</span>
+        <span className="transition-transform group-open:scale-105">
+          <Stamp provider={source.provider} date={source.record_date} />
+        </span>
+        <span className="sr-only group-open:hidden">{showLabel}</span>
+        <span className="sr-only hidden group-open:inline">{hideLabel}</span>
       </summary>
-      <blockquote className="mt-1 whitespace-pre-wrap rounded-lg border-l-4 border-primary/40 bg-background px-3 py-2 text-sm">
-        {source.source_text}
-      </blockquote>
+      <div className="mb-2 mt-1 rounded-lg border-l-4 border-stamp/50 bg-notice/60 px-3 py-2 text-sm">
+        <p className="font-semibold text-notice-ink">
+          {source.provider} · {fmtDate(source.record_date)}
+        </p>
+        <blockquote className="mt-1 whitespace-pre-wrap leading-relaxed text-ink">{source.source_text}</blockquote>
+      </div>
     </details>
   );
 }

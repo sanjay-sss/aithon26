@@ -3,14 +3,15 @@
 // Add record → AI reads → caregiver checks → confirm (CORE 1, demo beat 2).
 // The photo is resized in the browser (extractRecord), nothing is saved until the review screen.
 import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import RecordReview from "@/components/screens/RecordReview";
 import { Button } from "@/components/ui/Button";
 import { Card, PageTitle } from "@/components/ui/Card";
 import { useLang } from "@/components/ui/lang";
+import { Sparkle } from "@/components/ui/Sparkle";
 import { extractRecord, saveRecord, type ExtractResult, type RecordDraft } from "@/lib/api-client";
 
-type Step = { name: "pick" } | { name: "reading" } | { name: "readError" } | { name: "review"; read: ExtractResult };
+type Step = { name: "pick" } | { name: "reading"; preview: string } | { name: "readError" } | { name: "review"; read: ExtractResult };
 
 export default function AddRecord() {
   const { t } = useLang();
@@ -23,7 +24,7 @@ export default function AddRecord() {
 
   async function onFile(file: File | undefined) {
     if (!file) return;
-    setStep({ name: "reading" });
+    setStep({ name: "reading", preview: URL.createObjectURL(file) });
     try {
       setStep({ name: "review", read: await extractRecord(file, note) });
     } catch (err) {
@@ -50,14 +51,7 @@ export default function AddRecord() {
     if (fileRef.current) fileRef.current.value = "";
   };
 
-  if (step.name === "reading")
-    return (
-      <div role="status" className="flex flex-col items-center gap-3 pt-20 text-center">
-        <div className="size-14 animate-spin rounded-full border-4 border-line border-t-primary motion-reduce:animate-none" />
-        <h1 className="font-semibold">{t.add.reading}</h1>
-        <p className="text-sm text-muted">{t.add.readingSub}</p>
-      </div>
-    );
+  if (step.name === "reading") return <Reading preview={step.preview} />;
 
   if (step.name === "review")
     return (
@@ -97,9 +91,15 @@ export default function AddRecord() {
       <button
         type="button"
         onClick={() => fileRef.current?.click()}
-        className="grid min-h-48 place-items-center rounded-2xl border-2 border-dashed border-line bg-surface p-5 text-center hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="grid min-h-52 place-items-center rounded-2xl border-2 border-dashed border-primary/30 bg-surface p-5 text-center hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
       >
-        <span>
+        <span className="flex flex-col items-center">
+          <span aria-hidden className="mb-3 grid size-14 place-items-center rounded-full bg-primary-soft text-primary">
+            <svg viewBox="0 0 24 24" className="size-7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round">
+              <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+          </span>
           <span className="block text-lg font-semibold">{t.add.takePhoto}</span>
           <span className="block text-sm text-muted">{t.add.demoHint}</span>
         </span>
@@ -110,6 +110,47 @@ export default function AddRecord() {
           {t.recordsUi.retry}
         </Button>
       )}
+    </div>
+  );
+}
+
+/** While the AI reads: the photo with a scanning line, and what the AI is doing (one call; the steps cycle). */
+function Reading({ preview }: { preview: string }) {
+  const { t } = useLang();
+  const steps = t.add.aiSteps;
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setI((n) => (n + 1) % steps.length), 2200);
+    return () => clearInterval(id);
+  }, [steps.length]);
+
+  return (
+    <div role="status" aria-live="polite" className="flex flex-col items-center gap-5 pt-4 text-center">
+      <div className="relative w-44 overflow-hidden rounded-2xl border border-line bg-background shadow-sm">
+        {/* eslint-disable-next-line @next/next/no-img-element -- local preview of the chosen photo */}
+        <img src={preview} alt={t.add.photoAlt} className="aspect-[3/4] w-full object-cover" />
+        <span aria-hidden className="absolute inset-x-0 h-0.5 animate-[scan_1.8s_ease-in-out_infinite_alternate] bg-stamp shadow-[0_0_12px_2px] shadow-stamp/60 motion-reduce:hidden" />
+      </div>
+      <div>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-notice px-2.5 py-1 text-xs font-semibold text-notice-ink">
+          <Sparkle /> {t.add.aiBadge}
+        </span>
+        <h1 className="mt-2 text-lg font-semibold">{t.add.reading}</h1>
+      </div>
+      <ol className="flex w-full max-w-sm flex-col gap-2 text-left">
+        {steps.map((label, n) => (
+          <li
+            key={label}
+            className={`flex items-center gap-3 rounded-xl border px-3 py-2.5 text-sm transition-colors ${
+              n === i ? "border-stamp/30 bg-notice text-notice-ink" : "border-line text-muted"
+            }`}
+          >
+            <span aria-hidden className={`size-2 shrink-0 rounded-full ${n === i ? "animate-pulse bg-stamp" : "bg-line"}`} />
+            {label}
+          </li>
+        ))}
+      </ol>
+      <p className="text-sm text-muted">{t.add.readingSub}</p>
     </div>
   );
 }

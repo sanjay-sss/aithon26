@@ -47,9 +47,9 @@ export default function Dashboard() {
     <div data-wide className="flex flex-col gap-6">
       {/* Phone: the patient's file card */}
       <section className="relative overflow-hidden rounded-3xl border border-line bg-surface p-4 pl-5 lg:hidden">
-        <span aria-hidden className="absolute inset-y-0 left-0 w-1.5 bg-primary" />
+        <span aria-hidden className="absolute inset-y-0 left-0 w-1 bg-line" />
         <div className="flex items-center gap-3">
-          <div aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-primary text-xl font-semibold text-white">
+          <div aria-hidden className="grid size-14 shrink-0 place-items-center rounded-2xl bg-background text-xl font-semibold text-ink ring-1 ring-line">
             {PATIENT.name.split(" ").map((w) => w[0]).join("")}
           </div>
           <div className="min-w-0">
@@ -166,7 +166,7 @@ export default function Dashboard() {
             {ready && s!.gaps.length > 0 && (
               <ul className="flex flex-col gap-2">
                 {s!.gaps.map((g, i) => (
-                  <li key={i} className="rounded-lg bg-primary-soft p-3 text-sm leading-relaxed">{g.message}</li>
+                  <li key={i} className="rounded-lg bg-check-soft p-3 text-sm leading-relaxed text-check">{g.message}</li>
                 ))}
               </ul>
             )}
@@ -214,14 +214,14 @@ export default function Dashboard() {
 
 function Tile({ href, label, value, sub, icon }: { href: string; label: string; value: string; sub?: string; icon: string }) {
   return (
-    <Link href={href} className="rounded-2xl border border-line bg-surface p-4 transition-transform hover:bg-primary-soft active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+    <Link href={href} className="rounded-2xl border border-line bg-surface p-4 transition-transform hover:bg-background active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
       <span className="flex items-center justify-between gap-2">
         <span className="text-sm text-muted">{label}</span>
-        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-primary-soft text-primary">
+        <span aria-hidden className="grid size-8 shrink-0 place-items-center rounded-full bg-background text-muted">
           <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={icon} /></svg>
         </span>
       </span>
-      <span className="mt-2 block text-3xl font-semibold tracking-tight text-primary">{value}</span>
+      <span className="mt-2 block text-3xl font-semibold tracking-tight text-ink">{value}</span>
       {sub && <span className="mt-1 block text-xs leading-snug text-muted">{sub}</span>}
     </Link>
   );

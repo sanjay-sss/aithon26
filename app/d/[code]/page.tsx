@@ -61,7 +61,7 @@ async function load(code: string): Promise<Load> {
 export default function DoctorView({ params }: PageProps<"/d/[code]">) {
   // The banner is static so it is always on screen; the data streams in behind it.
   return (
-    <div className="-mx-4 -mt-6">
+    <div className="-mx-4 -mt-5 lg:-mx-8 lg:-mt-8">
       <div className="sticky top-0 z-10 border-b border-notice-ink/20 bg-notice px-4 py-2 text-center text-sm font-semibold text-notice-ink">
         {BANNER}
       </div>
@@ -125,7 +125,7 @@ function SummaryView({ share }: { share: NonNullable<SharedSnapshot> }) {
   const gaps = s.gaps.length > 0 && (
     <SectionCard title="Gaps found in the records" key="gaps">
       {s.gaps.map((g, i) => (
-        <div key={i} className="rounded-lg bg-primary-soft p-3">
+        <div key={i} className="rounded-lg bg-check-soft p-3 text-check">
           <p className="text-sm">{g.message}</p>
           <div className="mt-2 flex flex-col gap-1">
             {g.kind === "dose_mismatch" && (

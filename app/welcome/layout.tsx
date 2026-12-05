@@ -5,13 +5,15 @@ import { Fraunces } from "next/font/google";
 const serif = Fraunces({ variable: "--font-welcome-serif", subsets: ["latin"] });
 
 const palette = {
-  "--c-primary": "#0F6E56",
-  "--c-dark": "#085041",
-  "--c-tint": "#E1F5EE",
-  "--c-paper": "#FBFAF6",
-  "--c-ink": "#1F2A37",
-  "--c-muted": "#5A6572",
-  "--c-line": "#E3E6DF",
+  // White + saffron. Saffron only for brand and actions; clinical colours (violet / green / blue) unchanged.
+  "--c-primary": "#C2410C", // deep saffron: logo, main buttons
+  "--c-dark": "#9A3412", // button hover
+  "--c-tint": "#FFF4ED", // saffron mist: soft highlights
+  "--c-paper": "#FFFFFF", // page background
+  "--c-ivory": "#FAF7F2", // section background
+  "--c-ink": "#1C1917",
+  "--c-muted": "#57534E",
+  "--c-line": "#E7E5E4",
   "--c-source": "#534AB7",
   "--c-source-soft": "#EEEDFE",
   "--c-ok": "#3B6D11",
