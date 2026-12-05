@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { ButtonLink } from "@/components/ui/Button";
 import { PageTitle, SectionCard } from "@/components/ui/Card";
 import { Cited, fmtDate } from "@/components/ui/Cited";
+import { FamilyEventList } from "@/components/ui/FamilyEventList";
 import { useLang } from "@/components/ui/lang";
 import { PATIENT } from "@/lib/patient";
 import type { Summary, SummaryMedicine, VisitType } from "@/lib/types";
@@ -64,9 +65,22 @@ function Visit() {
 
   return (
     <div>
-      <PageTitle sub={t.summary.chooseVisit}>{t.summary.title}</PageTitle>
+      <PageTitle sub={t.summary.intro}>{t.summary.title}</PageTitle>
 
-      <div role="group" aria-label={t.summary.chooseVisit} className="mb-5 grid grid-cols-3 gap-1 rounded-xl bg-background p-1 ring-1 ring-line">
+      {/* How this screen works, in three steps. */}
+      <ol className="mb-5 grid grid-cols-3 gap-2">
+        {t.summary.steps.map((step, i) => (
+          <li key={step} className="flex items-center gap-2 rounded-xl border border-line bg-surface px-2.5 py-2 text-xs font-medium leading-tight">
+            <span aria-hidden className="grid size-5 shrink-0 place-items-center rounded-full bg-background text-[11px] font-semibold text-muted ring-1 ring-line">
+              {i + 1}
+            </span>
+            {step}
+          </li>
+        ))}
+      </ol>
+
+      <h2 className="mb-2 text-sm font-semibold">{t.summary.chooseVisit}</h2>
+      <div role="group" aria-label={t.summary.chooseVisit} className="grid grid-cols-3 gap-1 rounded-xl bg-background p-1 ring-1 ring-line">
         {VISIT_TYPES.map((v) => (
           <button
             key={v}
@@ -81,6 +95,8 @@ function Visit() {
           </button>
         ))}
       </div>
+      {/* What this visit type puts on the page. */}
+      <p aria-live="polite" className="mb-5 mt-2 px-1 text-sm leading-snug text-muted">{t.summary.visitHelp[visit]}</p>
 
       {error && <p className="rounded-xl bg-notice p-4 text-sm text-notice-ink">{t.summary.loadError}</p>}
       {!error && !summary && <p className="text-sm text-muted">{t.common.loading}</p>}
@@ -234,12 +250,18 @@ function SummaryBody({ s }: { s: Summary }) {
     </SectionCard>
   );
 
+  // C26: the family's own reports, shown apart from the cited facts and labelled as such.
+  const familyEvents = (s.family_events?.length ?? 0) > 0 && (
+    <FamilyEventList key="family" items={s.family_events!} title={t.events.title} note={t.events.notDocument} />
+  );
+
   // Emergency: allergies → blood thinners and insulin → other medicines → conditions → last discharge → key tests → contact.
   const sections = emergency
-    ? [allergies, thinnersBlock, medicines, needsChecking, conditions, discharge, tests, contact, gaps]
+    ? [allergies, thinnersBlock, medicines, needsChecking, familyEvents, conditions, discharge, tests, contact, gaps]
     : [
         gaps,
         questions,
+        familyEvents,
         medicines,
         needsChecking,
         <Fold key="conditions-allergies" title={x.conditionsAllergies}>{conditions}{allergies}</Fold>,

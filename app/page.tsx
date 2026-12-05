@@ -105,19 +105,22 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {/* One tap */}
-      <Link
-        href="/visit?type=emergency"
-        className="flex flex-col gap-1 rounded-2xl bg-primary p-5 text-white shadow-sm transition-opacity hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:flex-row sm:items-center sm:justify-between sm:p-6"
-      >
-        <span>
+      {/* One tap: the card opens the Emergency summary; the button goes straight to consent + QR */}
+      <div className="flex flex-col gap-1 rounded-2xl bg-primary p-5 text-white shadow-sm sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <Link
+          href="/visit?type=emergency"
+          className="rounded-lg hover:opacity-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
           <span className="block text-2xl font-semibold">{t.home.emergency}</span>
           <span className="mt-1 block max-w-xl text-sm leading-relaxed text-white/90">{t.home.emergencySub}</span>
-        </span>
-        <span className="mt-3 inline-flex min-h-11 w-fit items-center rounded-lg bg-white px-5 text-sm font-semibold text-primary sm:mt-0">
+        </Link>
+        <Link
+          href="/share?type=emergency"
+          className="mt-3 inline-flex min-h-11 w-fit items-center rounded-lg bg-white px-5 text-sm font-semibold text-primary active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:mt-0"
+        >
           {t.summary.share}
-        </span>
-      </Link>
+        </Link>
+      </div>
 
       {/* Phone: everyday actions */}
       <section aria-label={t.dash.actions} className="grid grid-cols-2 gap-3 lg:hidden">
