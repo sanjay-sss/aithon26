@@ -282,18 +282,42 @@ async function askGroq(prompt: string, system?: string, image?: AiImage, json = 
 }
 
 // ---------- Speech to text (voice input) ----------
-// Groq Whisper first (free, ~20 requests/min, handles Tamil), then Gemini with the audio inline as backup.
-// Whisper's "prompt" is a spelling hint, not an instruction: it helps with names and medicine words.
-const WHISPER_HINT =
-  "Palanisamy, Lakshmi, Priya, stroke, MRI, CT scan, HbA1c, lipid profile, Atorvastatin, Clopidogrel, Aspirin, Metformin, " +
-  "Amlodipine, Telmisartan, Penicillin, neurology, cardiology, Coimbatore, GKNM, KMCH, PSG.";
+// Groq Whisper first (free), then Gemini with the audio inline as backup.
+// The language is DETECTED from the voice, not taken from the app's language switch: families speak Tamil, Indian
+// English or a mix whatever the app is set to. Whisper's guess is accepted if it is Tamil or English; any other guess
+// (a short Tamil clip can be taken for Malayalam, say) is retried with the app's language.
+// No "silence" filtering on segments: it threw away real speech from phone mics (seen in the live logs).
 
 /** Whisper sometimes "hears" these in silence or noise. */
 const PHANTOM = /^(thank you\.?|thanks for watching!?|you|bye\.?|\.+|நன்றி\.?)$/i;
 
-type WhisperResponse = { text?: string; segments?: { text: string; no_speech_prob?: number }[] };
+type WhisperResponse = { text?: string; language?: string };
+
+async function whisper(audio: Blob, mimeType: string, model: string, language?: "en" | "ta"): Promise<WhisperResponse> {
+  const ext = /mp4|m4a|aac/.test(mimeType) ? "m4a" : /ogg/.test(mimeType) ? "ogg" : /wav/.test(mimeType) ? "wav" : "webm";
+  const form = new FormData();
+  form.append("file", new File([audio], `voice.${ext}`, { type: mimeType.split(";")[0] }));
+  form.append("model", model);
+  if (language) form.append("language", language);
+  form.append("temperature", "0");
+  form.append("response_format", "verbose_json"); // includes the detected language
+  const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+    body: form,
+    signal: AbortSignal.timeout(30_000),
+  });
+  if (!res.ok) throw new Error(`Groq ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  return (await res.json()) as WhisperResponse;
+}
+
+const tidy = (t: string | undefined) => {
+  const clean = (t ?? "").replace(/\s+/g, " ").trim();
+  return PHANTOM.test(clean) ? "" : clean;
+};
 
 /**
+ * lang = the app's language, used only as the fallback when Whisper's own guess is neither Tamil nor English.
  * fast = live preview while the user is still speaking: Whisper turbo (own rate limit, quicker), no Gemini backup
  * (a missed preview is fine; the final transcription on stop uses whisper-large-v3 with the backup).
  */
@@ -304,28 +328,13 @@ export async function transcribe(audio: Blob, mimeType: string, lang: "en" | "ta
       ? process.env.GROQ_WHISPER_FAST_MODEL || "whisper-large-v3-turbo"
       : process.env.GROQ_WHISPER_MODEL || "whisper-large-v3";
     try {
-      const ext = /mp4|m4a|aac/.test(mimeType) ? "m4a" : /ogg/.test(mimeType) ? "ogg" : /wav/.test(mimeType) ? "wav" : "webm";
-      const form = new FormData();
-      form.append("file", new File([audio], `voice.${ext}`, { type: mimeType.split(";")[0] }));
-      form.append("model", model);
-      form.append("language", lang);
-      form.append("temperature", "0");
-      form.append("response_format", "verbose_json");
-      form.append("prompt", WHISPER_HINT);
-      const res = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
-        body: form,
-        signal: AbortSignal.timeout(30_000),
-      });
-      if (!res.ok) throw new Error(`Groq ${res.status}: ${(await res.text()).slice(0, 200)}`);
-      const data = (await res.json()) as WhisperResponse;
-      // Drop pieces Whisper itself thinks are silence (the usual source of made-up words).
-      const text = data.segments
-        ? data.segments.filter((s) => (s.no_speech_prob ?? 0) < 0.6).map((s) => s.text).join(" ")
-        : data.text ?? "";
-      const clean = text.replace(/\s+/g, " ").trim();
-      return { text: PHANTOM.test(clean) ? "" : clean, provider: "groq", model };
+      let data = await whisper(audio, mimeType, model);
+      const heard = (data.language ?? "").toLowerCase();
+      if (heard && heard !== "english" && heard !== "tamil" && heard !== "en" && heard !== "ta") {
+        data = await whisper(audio, mimeType, model, lang); // e.g. guessed Malayalam: use the app's language
+        data.language = `${lang} (guessed ${heard})`;
+      }
+      return { text: tidy(data.text), provider: "groq", model: `${model}, ${data.language ?? "?"}` };
     } catch (err) {
       errors.push(err instanceof Error ? err.message : String(err));
       if (fast) throw err;
@@ -335,14 +344,14 @@ export async function transcribe(audio: Blob, mimeType: string, lang: "en" | "ta
   if (!fast && geminiKeys().length > 0) {
     const base64 = Buffer.from(await audio.arrayBuffer()).toString("base64");
     const result = await askGemini(
-      "Write down exactly what is said in this recording, word for word. Tamil words in Tamil script, English words " +
-        "(including medicine names) in English. Do not translate, summarise or add anything. " +
+      "Write down exactly what is said in this recording, word for word. The speaker is Indian and may speak Tamil, " +
+        "Indian English or a mix. Tamil words in Tamil script, English words (including medicine names) in English. " +
+        "Do not translate, summarise or add anything. " +
         "If nobody speaks, reply with nothing at all.",
       undefined,
       { base64, mimeType: mimeType.split(";")[0] },
     );
-    const clean = result.text.replace(/\s+/g, " ").trim();
-    return { ...result, text: PHANTOM.test(clean) ? "" : clean };
+    return { ...result, text: tidy(result.text) };
   }
   throw new Error(errors[0] ?? "No speech-to-text key set (GROQ_API_KEY or GEMINI_API_KEY)");
 }

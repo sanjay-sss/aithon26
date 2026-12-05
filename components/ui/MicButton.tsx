@@ -214,8 +214,11 @@ export default function MicButton({
     try {
       const heard = (await transcribeAudio(audio, latest.current.lang)).trim();
       if (mine !== session.current) return;
-      if (heard) write(heard);
-      else if (!preview.current) setError(v.noSpeech); // keep the live text if the final pass heard nothing
+      // The final pass re-reads the whole recording, but if it comes back much shorter than the live text it dropped
+      // words (seen in the logs): keep the live text then, so words never vanish from the box.
+      const best = heard.length >= preview.current.length * 0.7 ? heard : preview.current;
+      if (best) write(best);
+      else setError(v.noSpeech);
     } catch (err) {
       console.error("[voice]", err);
       if (!preview.current) setError(v.failed); // the live preview text stays in the box
