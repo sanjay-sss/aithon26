@@ -1,7 +1,7 @@
 // POST /api/summary  { visit_type, language } -> Summary   (spec v4, "Visit summary")
 // Rules are code (lib/summary.ts), not AI. buildSummary uses confirmed records and lists ai_read ones as "not yet checked".
 import { connection } from "next/server";
-import { getConfirmedRecords, getUncheckedRecords } from "@/lib/records";
+import { getConfirmedRecords, getFamilyEvents, getUncheckedRecords } from "@/lib/records";
 import { buildSummary } from "@/lib/summary";
 import type { Lang, Summary, SummaryRequest, VisitType } from "@/lib/types";
 
@@ -27,7 +27,9 @@ export async function POST(request: Request) {
 
   try {
     const records = [...(await getConfirmedRecords()), ...(await getUncheckedRecords())];
-    return Response.json(buildSummary(records, visitType, language) satisfies Summary);
+    // Family events are attached after the rules run: shown apart, never part of them (C26).
+    const summary: Summary = { ...buildSummary(records, visitType, language), family_events: await getFamilyEvents() };
+    return Response.json(summary);
   } catch (err) {
     console.error("[api/summary]", err);
     return Response.json({ error: err instanceof Error ? err.message : "Could not build the summary" }, { status: 500 });

@@ -2,7 +2,7 @@
 // Saves a self-contained ENGLISH summary snapshot that expires in 24h. The doctor view reads it via get_share.
 import { randomInt } from "node:crypto";
 import { connection } from "next/server";
-import { getConfirmedRecords, getUncheckedRecords } from "@/lib/records";
+import { getConfirmedRecords, getFamilyEvents, getUncheckedRecords } from "@/lib/records";
 import { buildSummary } from "@/lib/summary";
 import { supabase } from "@/lib/supabase";
 import type { ShareRequest, ShareResponse, VisitType } from "@/lib/types";
@@ -36,7 +36,8 @@ export async function POST(request: Request) {
 
   try {
     const records = [...(await getConfirmedRecords()), ...(await getUncheckedRecords())];
-    const summary = buildSummary(records, visitType, "en");
+    // Family events go in the snapshot, labelled for the doctor as reported by the family (C26).
+    const summary = { ...buildSummary(records, visitType, "en"), family_events: await getFamilyEvents() };
     const code = newCode();
     const expires_at = new Date(Date.now() + TTL_MS).toISOString();
 

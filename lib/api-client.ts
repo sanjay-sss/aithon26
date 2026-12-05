@@ -7,11 +7,12 @@ import type {
   ChatResponse,
   ExtractRequest,
   ExtractResponse,
+  FamilyEvent,
   Lang,
   MedicalRecord,
   RecordStatus,
-  SharedSnapshot,
   ShareResponse,
+  SharedSnapshot,
   Summary,
   VisitType,
 } from "./types";
@@ -61,6 +62,25 @@ export async function getRecords(): Promise<MedicalRecord[]> {
     .order("created_at", { ascending: false });
   if (error) throw new Error(`Could not load records: ${error.message}`);
   return (data as MedicalRecord[]).map((r) => ({ ...r, extracted: normalizeExtracted(r.extracted) }));
+}
+
+/** C26: events the family reported, newest first. Throws if the events table is missing (run supabase/events.sql). */
+export async function getEvents(): Promise<FamilyEvent[]> {
+  const { data, error } = await db()
+    .from("events")
+    .select("*")
+    .order("event_date", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(`Could not load events: ${error.message}`);
+  return data as FamilyEvent[];
+}
+
+/** C26: save one event. date = YYYY-MM-DD; text is the caregiver's own words (max 500 characters). */
+export async function addEvent(date: string, text: string): Promise<void> {
+  const clean = text.trim().slice(0, 500);
+  if (!clean) throw new Error("Event text is empty");
+  const { error } = await db().from("events").insert({ event_date: date, text: clean });
+  if (error) throw new Error(`Could not save the event: ${error.message}`);
 }
 
 /** Longest side of the photo sent to the AI and stored. */
